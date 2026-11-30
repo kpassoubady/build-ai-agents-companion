@@ -1,0 +1,67 @@
+diff --git a/src/main/java/com/example/expensetracker/ExpenseRepository.java b/src/main/java/com/example/expensetracker/ExpenseRepository.java
+index 253e3dd..65adbc3 100644
+--- a/src/main/java/com/example/expensetracker/ExpenseRepository.java
++++ b/src/main/java/com/example/expensetracker/ExpenseRepository.java
+@@ -7,4 +7,6 @@ public interface ExpenseRepository {
+     void save(Expense expense);
+ 
+     List<Expense> findAll();
++
++    List<Expense> findByCategory(Category category);
+ }
+diff --git a/src/main/java/com/example/expensetracker/ExpenseService.java b/src/main/java/com/example/expensetracker/ExpenseService.java
+index c729c77..c475c88 100644
+--- a/src/main/java/com/example/expensetracker/ExpenseService.java
++++ b/src/main/java/com/example/expensetracker/ExpenseService.java
+@@ -53,4 +53,14 @@ public class ExpenseService {
+         }
+         return totals;
+     }
++
++    /**
++     * Returns the expenses recorded in one category.
++     *
++     * @param category the category to match
++     * @return the matching expenses, possibly empty
++     */
++    public List<Expense> listByCategory(Category category) {
++        return repository.findByCategory(category);
++    }
+ }
+diff --git a/src/main/java/com/example/expensetracker/InMemoryExpenseRepository.java b/src/main/java/com/example/expensetracker/InMemoryExpenseRepository.java
+index b986e8c..00a2c80 100644
+--- a/src/main/java/com/example/expensetracker/InMemoryExpenseRepository.java
++++ b/src/main/java/com/example/expensetracker/InMemoryExpenseRepository.java
+@@ -16,4 +16,9 @@ public class InMemoryExpenseRepository implements ExpenseRepository {
+     public List<Expense> findAll() {
+         return List.copyOf(expenses);
+     }
++
++    @Override
++    public List<Expense> findByCategory(Category category) {
++        return expenses.stream().filter(e -> e.category() == category).toList();
++    }
+ }
+diff --git a/src/test/java/com/example/expensetracker/ExpenseServiceTest.java b/src/test/java/com/example/expensetracker/ExpenseServiceTest.java
+index 3e3fec0..df342ea 100644
+--- a/src/test/java/com/example/expensetracker/ExpenseServiceTest.java
++++ b/src/test/java/com/example/expensetracker/ExpenseServiceTest.java
+@@ -30,4 +30,18 @@ class ExpenseServiceTest {
+         assertEquals(new BigDecimal("15.50"), totals.get(Category.FOOD));
+         assertEquals(new BigDecimal("8.00"), totals.get(Category.TRANSPORT));
+     }
++
++    @Test
++    void listByCategoryReturnsOnlyMatchingExpenses() {
++        service.add(new Expense("Coffee", new BigDecimal("3.00"), Category.FOOD,
++                LocalDate.of(2026, 3, 3)));
++        service.add(new Expense("Train", new BigDecimal("8.00"), Category.TRANSPORT,
++                LocalDate.of(2026, 3, 4)));
++        assertEquals(1, service.listByCategory(Category.FOOD).size());
++    }
++
++    @Test
++    void listByCategoryReturnsEmptyListWhenNothingMatches() {
++        assertEquals(0, service.listByCategory(Category.HOUSING).size());
++    }
+ }
