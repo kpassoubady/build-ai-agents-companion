@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "352967a5-c506-4dea-adde-b683b04ed5c7",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "/Users/kangs/code/github/build-ai-agents-companion/day1/diagrams/interactive/04-red-first-verification.spec.json",
+  "output": "/Users/kangs/code/github/build-ai-agents-companion/day1/diagrams/interactive/04-red-first-verification.html",
+  "specification": {
+    "sha256": "0af710b6b055412927b41e1f8d68c06e4c7e10fecc68a093fdd2ce91179d46ce",
+    "bytes": 2145
+  },
+  "artifact": {
+    "sha256": "07357ef29a965efa1a4c7573372bda132508166f340804370d0e21c6d5d314ff",
+    "bytes": 837305
+  }
+}

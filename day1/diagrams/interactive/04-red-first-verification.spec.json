@@ -1,0 +1,41 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Red-First Verification Command",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "04-red-first-verification.html"
+  },
+  "mainPath": ["written", "run", "red", "implement", "green"],
+  "states": [
+    { "id": "written", "type": "start", "label": "Command written", "sublabel": "exact command, from repo root", "step": "01" },
+    { "id": "run", "type": "active", "label": "Run before any work", "sublabel": "check it yourself", "step": "02" },
+    { "id": "red", "type": "decision", "label": "Red", "sublabel": "fails: no test exists yet", "step": "03" },
+    { "id": "implement", "type": "active", "label": "Agent implements", "sublabel": "criterion by criterion", "step": "04" },
+    { "id": "green", "type": "success", "label": "Green after work", "sublabel": "criterion met", "step": "05" },
+    { "id": "greenalready", "type": "failure", "label": "Green already", "sublabel": "cannot detect the feature" },
+    { "id": "stop", "type": "waiting", "label": "Stop", "sublabel": "stop and ask", "tag": "unsourced: course convention" }
+  ],
+  "transitions": [
+    { "id": "written-run", "from": "written", "to": "run", "label": "run it" },
+    { "id": "run-red", "from": "run", "to": "red", "label": "fails" },
+    { "id": "red-implement", "from": "red", "to": "implement", "label": "can detect the feature" },
+    { "id": "implement-green", "from": "implement", "to": "green", "label": "passes" },
+    { "id": "run-greenalready", "from": "run", "to": "greenalready", "label": "passes", "variant": "security" },
+    { "id": "greenalready-written", "from": "greenalready", "to": "written", "label": "rewrite it", "variant": "dashed" },
+    { "id": "implement-stop", "from": "implement", "to": "stop", "label": "cannot be met in two attempts", "variant": "security" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Command",
+      "items": ["mvn -q test -Dtest=ExpenseServiceTopExpensesTest"]
+    },
+    {
+      "dot": "rose",
+      "title": "Also stop",
+      "items": ["Do not edit existing tests to make them pass"]
+    }
+  ]
+}

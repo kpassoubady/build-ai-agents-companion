@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Plan Gate and Agent Loop",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "01-agent-loop-plan-gate.html"
+  },
+  "lanes": [
+    { "id": "gate", "label": "Plan gate" },
+    { "id": "loop", "label": "Agent loop" },
+    { "id": "you", "label": "You" }
+  ],
+  "mainPath": ["plan", "review", "choose", "understand", "act", "validate", "yourreview"],
+  "nodes": [
+    { "id": "plan", "lane": "gate", "col": 0, "type": "backend", "label": "Plan", "sublabel": "/plan: steps, files, verification" },
+    { "id": "review", "lane": "gate", "col": 1, "type": "external", "label": "Review", "sublabel": "scope, fit, decisions, runnable check" },
+    { "id": "choose", "lane": "gate", "col": 2, "type": "security", "label": "Choose", "sublabel": "four options" },
+    { "id": "skip", "lane": "loop", "col": 1, "type": "external", "label": "Skip planning", "sublabel": "small, well-defined edit" },
+    { "id": "understand", "lane": "loop", "col": 2, "type": "backend", "label": "Understand", "sublabel": "find and read the relevant code" },
+    { "id": "act", "lane": "loop", "col": 3, "type": "backend", "label": "Act", "sublabel": "edit code and tests" },
+    { "id": "validate", "lane": "loop", "col": 4, "type": "database", "label": "Validate", "sublabel": "run mvn -q test" },
+    { "id": "manual", "lane": "you", "col": 3, "type": "security", "label": "Manual", "sublabel": "you approve each tool call" },
+    { "id": "stop", "lane": "you", "col": 4, "type": "external", "label": "Stop the agent", "sublabel": "wrong approach" },
+    { "id": "yourreview", "lane": "you", "col": 5, "type": "external", "label": "Your review", "sublabel": "changed files and validation results" }
+  ],
+  "edges": [
+    { "id": "plan-review", "from": "plan", "to": "review", "variant": "default" },
+    { "id": "review-choose", "from": "review", "to": "choose", "variant": "default" },
+    { "id": "choose-understand", "from": "choose", "to": "understand", "label": "implement", "variant": "emphasis" },
+    { "id": "skip-understand", "from": "skip", "to": "understand", "variant": "dashed", "role": "branch" },
+    { "id": "understand-act", "from": "understand", "to": "act", "variant": "default" },
+    { "id": "act-validate", "from": "act", "to": "validate", "variant": "default" },
+    { "id": "validate-act", "from": "validate", "to": "act", "label": "check fails", "variant": "security", "role": "error", "fromSide": "top", "toSide": "top", "route": "up-channel" },
+    { "id": "validate-review", "from": "validate", "to": "yourreview", "variant": "emphasis" },
+    { "id": "manual-act", "from": "manual", "to": "act", "variant": "dashed", "role": "branch" },
+    { "id": "act-stop", "from": "stop", "to": "act", "variant": "security", "role": "branch" }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Choose",
+      "items": ["Implement Plan", "Approve Plan Only", "Implement with Autopilot", "Reject"]
+    },
+    {
+      "dot": "rose",
+      "title": "When a check fails",
+      "items": ["The agent diagnoses the result", "It makes another change", "It validates again"]
+    }
+  ]
+}

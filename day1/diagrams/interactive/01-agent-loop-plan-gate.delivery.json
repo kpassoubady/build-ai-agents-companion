@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "800f4e2e-6894-458e-8aa7-3057e1eaa8dc",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/kangs/code/github/build-ai-agents-companion/day1/diagrams/interactive/01-agent-loop-plan-gate.spec.json",
+  "output": "/Users/kangs/code/github/build-ai-agents-companion/day1/diagrams/interactive/01-agent-loop-plan-gate.html",
+  "specification": {
+    "sha256": "1d646aaeadde1c5ebcefe737253a539982cb0cb6045b8969eba1b4a67401cc43",
+    "bytes": 3181
+  },
+  "artifact": {
+    "sha256": "8610128934c8695bed9d1360c7bfbdeffd0dd1ccfdb9481fbb4b50e03f051e46",
+    "bytes": 840841
+  }
+}
