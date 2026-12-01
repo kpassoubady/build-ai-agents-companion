@@ -4,7 +4,7 @@ Day 1, Welcome, Course Intro and Setup. Demo scheduled in a 20 minute session. P
 
 ## Goal
 
-Every learner confirms JDK 21, Maven, VS Code, Copilot sign-in, and plan by building the sample project, running its tests, and sending one prompt in Copilot Chat. You clear failures before Topic 1.
+Every learner confirms JDK 21, Maven, VS Code, Copilot sign-in, and plan by building the sample project, running its tests, and sending one prompt in Copilot Chat. You clear failures before Session 1.
 
 ## Before Class
 
@@ -28,7 +28,7 @@ Learners run the same commands in their own terminals (`java -version`, `mvn -ve
 
 ## What to Say
 
-Frame the check with the research: agent mode and the cloud agent draw on monthly AI credits, and a Pro pool can run out during a lab-heavy day. A learner on the Free plan can use agent mode in VS Code but has no cloud agent, which Topic 5 uses. Say this before anyone is surprised.
+Frame the check with the research: agent mode and the cloud agent draw on monthly AI credits, and a Pro pool can run out during a lab-heavy day. A learner on the Free plan can use agent mode in VS Code but has no cloud agent, which Session 5 uses. Say this before anyone is surprised.
 
 When the script reports a failure, read the FAIL line, then read the evidence line above it. The script compares the Java version that `java -version` reports with the one Maven reports. A mismatch means Maven is using a different JDK than the shell does. Setting `JAVA_HOME` to the JDK 21 path is the usual fix. This guidance comes from instructor experience and is not backed by a cited source, so do not present it as documented behavior.
 
@@ -45,7 +45,7 @@ When the script reports a failure, read the FAIL line, then read the evidence li
 | Chat blocked behind a proxy or firewall | Use an `http://` proxy URL, and test the two Copilot `_ping` endpoints in a browser |
 | Microsoft Copilot turned off | Tenant policy. Ask the learner's administrator, and continue the day |
 
-The companion concept doc for this session holds the full troubleshooting reference. Pair learners whose fix needs an administrator with a neighbor, and continue with Topic 1.
+The companion concept doc for this session holds the full troubleshooting reference. Pair learners whose fix needs an administrator with a neighbor, and continue with Session 1.
 
 ## Closing Line
 

@@ -95,7 +95,7 @@ finish() {
     echo "Takeaway: Java $REQUIRED_JAVA, Maven, and the JUnit 5 tests all ran here, so the build side of your setup is ready."
     exit 0
   fi
-  echo "Takeaway: $FAILURES check(s) failed. Fix them now, before Topic 1."
+  echo "Takeaway: $FAILURES check(s) failed. Fix them now, before Session 1."
   exit 1
 }
 

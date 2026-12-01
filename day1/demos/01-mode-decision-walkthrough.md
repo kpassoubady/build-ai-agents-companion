@@ -1,6 +1,6 @@
 # Demo 1 - Mode Decision Walk-Through
 
-Day 1 - Topic 1: From Assistive AI to Agentic Development
+Day 1 - Session 1: From Assistive AI to Agentic Development
 
 Goal: Show that each Copilot surface (inline chat, Ask, Plan, Agent) fits a different request, and that the working tree proves what each one did.
 

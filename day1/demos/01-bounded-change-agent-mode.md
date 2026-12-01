@@ -1,6 +1,6 @@
 # Demo 2 - One Bounded Multi-Step Java Change in Agent Mode
 
-Day 1 - Topic 1: From Assistive AI to Agentic Development
+Day 1 - Session 1: From Assistive AI to Agentic Development
 
 Goal: Show a plan reviewed before code, each tool call approved at Manual permission, and a diff and test run the instructor verifies independently of the agent's own report.
 
@@ -28,11 +28,11 @@ The fixture is a copy of the canonical companion `sample-repo` (`Expense`, `Cate
 
 ## Pre-Warm Before Class
 
-The Topic 1 block is 30 minutes, so this demo gets 7 of them. Plan generation and the implement run are the slow parts, so before class: finish Setup, open the folder, start the chat session at Manual, select the Plan agent, and paste the Step 1 prompt without sending it. Run the whole demo once the day before and keep the resulting `git diff` as a saved patch (`git diff > ~/demo2-baseline.patch`) for the Fallbacks. Live, send the prompt, review the plan against the four questions, and approve each call with only a short name for the stage (understand, act, validate).
+The Session 1 block is 30 minutes, so this demo gets 7 of them. Plan generation and the implement run are the slow parts, so before class: finish Setup, open the folder, start the chat session at Manual, select the Plan agent, and paste the Step 1 prompt without sending it. Run the whole demo once the day before and keep the resulting `git diff` as a saved patch (`git diff > ~/demo2-baseline.patch`) for the Fallbacks. Live, send the prompt, review the plan against the four questions, and approve each call with only a short name for the stage (understand, act, validate).
 
 ## The Change
 
-Add a monthly total per category, next to the existing `totalByCategory()`. One production file changes (`ExpenseService`) plus its test. `ExpenseRepository` stays limited to `save` and `findAll`, the same rule the Topic 2 instruction file states, so the filtering happens in the service. The agent still works in several steps (read the files, plan, edit, test, run `mvn`), and the change is bounded, and checkable with one command, which makes it a collaborative delegation: you review the plan, approve steps, and review the diff.
+Add a monthly total per category, next to the existing `totalByCategory()`. One production file changes (`ExpenseService`) plus its test. `ExpenseRepository` stays limited to `save` and `findAll`, the same rule the Session 2 instruction file states, so the filtering happens in the service. The agent still works in several steps (read the files, plan, edit, test, run `mvn`), and the change is bounded, and checkable with one command, which makes it a collaborative delegation: you review the plan, approve steps, and review the diff.
 
 ## Step 1: Plan First
 

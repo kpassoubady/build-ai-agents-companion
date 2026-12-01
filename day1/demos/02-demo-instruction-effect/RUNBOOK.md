@@ -1,6 +1,6 @@
 # Demo 1 - Same Request, One Added Rule
 
-Day 1 - Topic 2: Agent-Ready Repositories with Copilot Instructions
+Day 1 - Session 2: Agent-Ready Repositories with Copilot Instructions
 
 Goal: Show that one added instruction rule changes the diff Copilot produces for an identical request, measured from the Git diff and a real Maven build.
 

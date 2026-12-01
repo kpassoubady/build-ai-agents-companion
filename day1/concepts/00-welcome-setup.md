@@ -1,6 +1,6 @@
 # Welcome and Setup Reference
 
-Checklist and troubleshooting reference for confirming your environment before Topic 1 of Build AI Agents with GitHub Copilot.
+Checklist and troubleshooting reference for confirming your environment before Session 1 of Build AI Agents with GitHub Copilot.
 
 ---
 

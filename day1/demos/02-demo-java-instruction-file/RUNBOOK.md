@@ -1,6 +1,6 @@
 # Demo 2 - A Java 21 Instruction File Walkthrough
 
-Day 1 - Topic 2: Agent-Ready Repositories with Copilot Instructions
+Day 1 - Session 2: Agent-Ready Repositories with Copilot Instructions
 
 Goal: Show how the helper repository's Java Spring Boot starter example and generic Java guidance become a short, checkable Java 21 and Maven instruction file, and prove that every command and name in the file exists in the repository.
 
