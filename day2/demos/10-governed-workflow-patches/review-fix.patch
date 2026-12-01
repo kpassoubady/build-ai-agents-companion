@@ -1,0 +1,16 @@
+diff --git a/src/test/java/com/example/expensetracker/LargeExpensesTest.java b/src/test/java/com/example/expensetracker/LargeExpensesTest.java
+index a973c8e..ac94a99 100644
+--- a/src/test/java/com/example/expensetracker/LargeExpensesTest.java
++++ b/src/test/java/com/example/expensetracker/LargeExpensesTest.java
+@@ -40,4 +40,11 @@ class LargeExpensesTest {
+ 
+         assertEquals(List.of(first, second), service.largeExpenses(new BigDecimal("100")));
+     }
++
++    @Test
++    void anAmountExactlyAtTheThresholdIsNotLargeEvenWithADifferentScale() {
++        service.add(expense("Monitor", "100.00"));
++
++        assertEquals(List.of(), service.largeExpenses(new BigDecimal("100")));
++    }
+ }

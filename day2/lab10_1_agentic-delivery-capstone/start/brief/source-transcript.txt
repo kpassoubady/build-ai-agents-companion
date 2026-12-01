@@ -1,0 +1,13 @@
+Meeting: Budget check kickoff (prepared sample for the course, fictional people)
+Date: 2026-11-24
+Attendees: Priya Nair (product), Marcus Webb (finance partner), Dana Ortiz (dev lead), Sam Lee (QA)
+
+[00:00:12] Priya Nair: The goal is simple. For a given month, users want to see which categories blew their budget, and by how much.
+[00:00:41] Marcus Webb: Limits are per category and the user sets them, for example food 150 and transport 50. A category with no limit is simply not checked.
+[00:01:10] Priya Nair: And over means over. If you spend exactly the limit, that is fine. No flag.
+[00:01:25] Sam Lee: Watch the decimals. Fifty and fifty point zero zero are the same amount. We had a bug last year where they were treated as different.
+[00:01:52] Dana Ortiz: The limits come in as an argument. We do not store them yet. I do not want the repository interface touched, it stays save and find all. The month filtering happens in the service, like the other summaries.
+[00:02:20] Marcus Webb: For the test purchases I used my own card, ending 4417, so please keep that out of anything we write down.
+[00:02:44] Priya Nair: Email alerts and the dashboard are phase two. They are not part of this ticket.
+[00:03:05] Dana Ortiz: The month includes its first and last day. The result is a map from category to the overage, so spent minus limit.
+[00:03:30] Dana Ortiz: Two team habits for the repo. Money is compared with compareTo, never equals. And when we use an agent, it writes its plan to docs/agent-plan.md first and waits for someone to approve it.

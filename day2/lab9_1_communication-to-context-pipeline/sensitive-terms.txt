@@ -1,0 +1,5 @@
+Lakeside Bakery
+Mei Tanaka
+555-0177
+reports-stg-01.corp.example.internal
+FAKE-KEY-0000-NOT-REAL

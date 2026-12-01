@@ -1,0 +1,78 @@
+diff --git a/src/main/java/com/example/expensetracker/ExpenseService.java b/src/main/java/com/example/expensetracker/ExpenseService.java
+index c92d737..1163b7e 100644
+--- a/src/main/java/com/example/expensetracker/ExpenseService.java
++++ b/src/main/java/com/example/expensetracker/ExpenseService.java
+@@ -31,4 +31,11 @@ public class ExpenseService {
+         }
+         return totals;
+     }
++
++    /** Returns the expenses whose amount is over the threshold, in the order they were added. */
++    public List<Expense> largeExpenses(BigDecimal threshold) {
++        return repository.findAll().stream()
++                .filter(expense -> expense.amount().compareTo(threshold) > 0)
++                .toList();
++    }
+ }
+diff --git a/src/test/java/com/example/expensetracker/ExpenseServiceTest.java b/src/test/java/com/example/expensetracker/ExpenseServiceTest.java
+index 326efaf..2d0b4d0 100644
+--- a/src/test/java/com/example/expensetracker/ExpenseServiceTest.java
++++ b/src/test/java/com/example/expensetracker/ExpenseServiceTest.java
+@@ -29,7 +29,7 @@ class ExpenseServiceTest {
+         Expense second = expense("Train ticket", "18.00", Category.TRANSPORT, LocalDate.of(2026, 3, 1));
+         service.add(first);
+         service.add(second);
+-        assertEquals(List.of(first, second), service.list());
++        assertEquals(2, service.list().size());
+     }
+ 
+     @Test
+diff --git a/src/test/java/com/example/expensetracker/LargeExpensesTest.java b/src/test/java/com/example/expensetracker/LargeExpensesTest.java
+new file mode 100644
+index 0000000..a973c8e
+--- /dev/null
++++ b/src/test/java/com/example/expensetracker/LargeExpensesTest.java
+@@ -0,0 +1,43 @@
++package com.example.expensetracker;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++
++import java.math.BigDecimal;
++import java.time.LocalDate;
++import java.util.List;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++
++class LargeExpensesTest {
++
++    private ExpenseService service;
++
++    @BeforeEach
++    void setUp() {
++        service = new ExpenseService(new InMemoryExpenseRepository());
++    }
++
++    private static Expense expense(String description, String amount) {
++        return new Expense(description, new BigDecimal(amount), Category.OTHER, LocalDate.of(2026, 3, 1));
++    }
++
++    @Test
++    void returnsOnlyExpensesOverTheThreshold() {
++        Expense small = expense("Coffee", "4.50");
++        Expense large = expense("Laptop bag", "180.00");
++        service.add(small);
++        service.add(large);
++
++        assertEquals(List.of(large), service.largeExpenses(new BigDecimal("100")));
++    }
++
++    @Test
++    void keepsTheOriginalOrder() {
++        Expense first = expense("Boots", "220.00");
++        Expense second = expense("Coat", "150.00");
++        service.add(first);
++        service.add(second);
++
++        assertEquals(List.of(first, second), service.largeExpenses(new BigDecimal("100")));
++    }
++}

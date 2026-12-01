@@ -1,0 +1,17 @@
+SYNTHETIC TRAINING DATA: fictional people, customers and systems. Not a real incident.
+Meeting: INC-2417 incident call
+Date: Mon 02 Nov 2026 14:00
+Organizer option: During and after the meeting
+
+00:00:05 Tomasz Weber: Let's start. Marcus, where are we on the importer?
+00:00:12 Marcus Lindqvist: The change is drafted. It rejects a file when its SHA-256 hash was already imported for the same customer.
+00:00:31 Aisha Rahman: The regression test is red as expected. It uploads the same file twice and expects one set of rows.
+00:00:48 Tomasz Weber: Good. What about the corrected October report?
+00:00:55 Marcus Lindqvist: I can regenerate it for Harbor Lane Dental once the importer fix is merged. First I delete the duplicate rows from the staging copy.
+00:01:20 Dana Okafor: Priya Raman asked if she can expect the report on Wednesday morning.
+00:01:30 Tomasz Weber: Promise Wednesday 10:00 only if the fix merges on Tuesday. Otherwise tell her Thursday.
+00:01:50 Aisha Rahman: Hashing the whole file will not catch a file that has one extra row.
+00:02:05 Tomasz Weber: Accepted for now. We record it as a known gap.
+00:02:20 Tomasz Weber: Not decided yet: whether we scan other customers. Dana, check the support queue for similar tickets by Tuesday noon.
+00:02:40 Marcus Lindqvist: We should add a rule to AGENTS.md that importers must be idempotent. Maybe.
+00:02:55 Tomasz Weber: Yes, put the rule in once the fix merges. Aisha reviews the wording.

@@ -1,0 +1,54 @@
+SYNTHETIC TRAINING DATA: fictional people, customers and systems. Not a real incident.
+Thread INC-2417: Category totals doubled on the monthly report
+
+--- Message 1 ---
+From: Dana Okafor (Support Lead)
+Date: Mon 02 Nov 2026 09:12
+Subject: INC-2417 Category totals doubled on the monthly report
+
+The October report for customer Harbor Lane Dental shows FOOD at 1840.00.
+Their own records say 920.00. They re-imported their October CSV on Friday
+after the first upload failed halfway. Customer contact is Priya Raman,
+mobile 555-0142. Please look today, the customer reviews expenses on Wednesday.
+
+--- Message 2 ---
+From: Marcus Lindqvist (Backend Engineer)
+Date: Mon 02 Nov 2026 10:05
+Subject: Re: INC-2417 Category totals doubled on the monthly report
+
+Reproduced on reports-prod-02.corp.example.internal. The importer calls
+ExpenseService.add for every CSV row, and InMemoryExpenseRepository.save
+appends without checking for an existing record. A second upload of the
+same file doubles every row, and totalByCategory then adds both copies.
+I pulled the raw rows with the support key FAKE-KEY-0000-NOT-REAL.
+I have not checked whether the first failed upload saved any rows.
+
+--- Message 3 ---
+From: Tomasz Weber (Engineering Manager)
+Date: Mon 02 Nov 2026 10:40
+Subject: Re: INC-2417 Category totals doubled on the monthly report
+
+Marcus owns the fix. Proposal: reject an expense in ExpenseService.add when
+description, amount, category and date all match an existing one. Is that ok?
+Dana, can you tell the customer we will correct their October report by Wednesday?
+
+--- Message 4 ---
+From: Aisha Rahman (QA Engineer)
+Date: Mon 02 Nov 2026 11:20
+Subject: Re: INC-2417 Category totals doubled on the monthly report
+
+Rejecting on four matching fields would also block two real coffees bought
+for the same price on the same day. I suggest the importer dedupes by file
+hash instead, and add() stays as it is. I do not know if the importer keeps
+a hash today.
+
+--- Message 5 ---
+From: Tomasz Weber (Engineering Manager)
+Date: Mon 02 Nov 2026 12:02
+Subject: Re: INC-2417 Category totals doubled on the monthly report
+
+Good point, Aisha. Decision: we do not change add(). Marcus adds duplicate
+detection in the importer only. Aisha writes the regression test first.
+Dana, hold the customer message until Marcus confirms the corrected report.
+Open: how do we correct the October report for the customer, and do we scan
+other customers for the same re-import?

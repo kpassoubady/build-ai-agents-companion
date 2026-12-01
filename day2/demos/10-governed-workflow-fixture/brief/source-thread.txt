@@ -1,0 +1,10 @@
+Subject: Flag large expenses (prepared sample for the course, fictional people)
+
+--- Message 1 --- Priya Nair, Mon 24 Nov 2026 09:12
+Users want to spot big purchases quickly. Can we list the expenses that are over a threshold the user picks?
+
+--- Message 2 --- Dana Ortiz, Mon 24 Nov 2026 10:40
+Yes. Strictly over: an expense of exactly 100 is not large when the threshold is 100. 100 and 100.00 are the same amount, so compare by value. Keep the original order, and no repository changes, the filtering belongs in the service.
+
+--- Message 3 --- Priya Nair, Mon 24 Nov 2026 11:05
+Thanks. A flag on the Expense record itself and notifications come later. Just the list for now.

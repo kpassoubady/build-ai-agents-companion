@@ -1,0 +1,3 @@
+# A change to the gate itself needs the owner's approval.
+# Replace YOUR-GITHUB-USERNAME with a real account that has write access.
+/.github/workflows/ @YOUR-GITHUB-USERNAME

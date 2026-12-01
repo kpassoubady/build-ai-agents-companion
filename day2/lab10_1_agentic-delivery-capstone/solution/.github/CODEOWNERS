@@ -1,0 +1,3 @@
+# Edits to workflows need approval from a named owner (the allowed-path escalation).
+# Replace OWNER-HANDLE with a GitHub user or team that has write access before you push.
+/.github/workflows/ @OWNER-HANDLE

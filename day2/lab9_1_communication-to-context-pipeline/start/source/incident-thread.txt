@@ -1,0 +1,57 @@
+SYNTHETIC TRAINING DATA: fictional people, customers and systems. Not a real incident.
+Thread INC-2431: Month-end report shows 0.00 for the last day of the month
+
+--- Message 1 ---
+From: Dana Okafor (Support Lead)
+Date: Tue 03 Nov 2026 08:40
+Subject: INC-2431 Month-end report shows 0.00 for the last day of the month
+
+Customer Lakeside Bakery says their October TRAVEL total is 0.00. They entered
+three travel expenses on 31 October that add up to 212.40. Their contact is
+Mei Tanaka, mobile 555-0177. They want an answer by Friday.
+
+--- Message 2 ---
+From: Marcus Lindqvist (Backend Engineer)
+Date: Tue 03 Nov 2026 09:30
+Subject: Re: INC-2431 Month-end report shows 0.00 for the last day of the month
+
+Reproduced on reports-stg-01.corp.example.internal. ReportService builds the
+month range with date.isBefore(endDate), so an expense dated on the last day
+is left out. My first guess was a timezone shift, but the stored dates are
+plain dates, so I ruled that out. I used the support key FAKE-KEY-0000-NOT-REAL
+to read the customer rows. I think the weekly report may have the same bug,
+but I have not looked at it.
+
+--- Message 3 ---
+From: Tomasz Weber (Engineering Manager)
+Date: Tue 03 Nov 2026 10:15
+Subject: Re: INC-2431 Month-end report shows 0.00 for the last day of the month
+
+Decision: make the end date inclusive in ReportService. Marcus owns the fix.
+Aisha reviews the tests. Target is Thursday 05 Nov.
+
+--- Message 4 ---
+From: Aisha Rahman (QA Engineer)
+Date: Tue 03 Nov 2026 11:05
+Subject: Re: INC-2431 Month-end report shows 0.00 for the last day of the month
+
+I will add boundary tests for 31 Oct and for 29 Feb 2028, so a leap day is
+covered. Marcus, please write the failing test before you change ReportService.
+
+--- Message 5 ---
+From: Dana Okafor (Support Lead)
+Date: Tue 03 Nov 2026 11:40
+Subject: Re: INC-2431 Month-end report shows 0.00 for the last day of the month
+
+Can I tell the customer the fix ships Thursday, and that we will regenerate
+their past reports?
+
+--- Message 6 ---
+From: Tomasz Weber (Engineering Manager)
+Date: Tue 03 Nov 2026 12:10
+Subject: Re: INC-2431 Month-end report shows 0.00 for the last day of the month
+
+Tell her Thursday is the target, not a promise. Do not mention regenerated
+reports yet. Open: do we regenerate past months for every customer, and who
+checks the weekly report? Once the fix merges, Aisha drafts an AGENTS.md rule
+that report date ranges include both end dates.
