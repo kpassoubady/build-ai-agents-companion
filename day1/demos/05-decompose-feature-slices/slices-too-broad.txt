@@ -1,0 +1,8 @@
+# One broad request pasted as a single slice. Expect the plan to be rejected.
+id: S1
+title: Add spending limits with alerts, a report and saving between runs
+owner: agent-only
+depends: none
+files: new src/main/java/com/example/expensetracker/SpendingLimit.java; new src/main/java/com/example/expensetracker/LimitService.java; new src/main/java/com/example/expensetracker/LimitStatus.java; new src/main/java/com/example/expensetracker/AlertFormatter.java; new src/main/java/com/example/expensetracker/LimitReport.java; edit src/main/java/com/example/expensetracker/ExpenseService.java; edit src/main/java/com/example/expensetracker/ExpenseRepository.java; new src/main/java/com/example/expensetracker/FileExpenseRepository.java; new src/test/java/com/example/expensetracker/LimitServiceTest.java
+outcome: Alerts work well and are easy to understand
+recovery:

@@ -1,0 +1,34 @@
+# Feature: spending limits per category with overspend alerts.
+# Four slices, one decision owner per slice, each with a command that proves it.
+
+id: S1
+title: Add a SpendingLimit record that rejects non-positive limits
+owner: agent-only
+depends: none
+files: new src/main/java/com/example/expensetracker/SpendingLimit.java; new src/test/java/com/example/expensetracker/SpendingLimitTest.java
+outcome: mvn -q test -Dtest=SpendingLimitTest
+recovery: Comment @copilot on the pull request with the failing assertion. If it edited files outside the list, close the pull request and reissue with a shorter file list.
+
+id: S2
+title: Decide the alert threshold and whether limits apply per category or overall
+owner: human-only
+depends: none
+files: new src/main/java/com/example/expensetracker/ALERT-POLICY.md
+outcome: Policy file merged that states one warning percentage and one scope
+recovery: If the product owner has not decided by planning, ship S3 with the warning percentage fixed at 100 and record the open question.
+
+id: S3
+title: Add LimitService that reports OK, WARNING or OVER per category from totalByCategory
+owner: agent-only
+depends: S1, S2
+files: new src/main/java/com/example/expensetracker/LimitStatus.java; new src/main/java/com/example/expensetracker/LimitService.java; new src/test/java/com/example/expensetracker/LimitServiceTest.java
+outcome: mvn -q test -Dtest=LimitServiceTest
+recovery: Review the branch before opening a pull request. If the status rules differ from the policy file, close the pull request and put the policy numbers into the issue text.
+
+id: S4
+title: Write the console alert wording for each status
+owner: collaborative
+depends: S3
+files: new src/main/java/com/example/expensetracker/AlertFormatter.java; new src/test/java/com/example/expensetracker/AlertFormatterTest.java
+outcome: mvn -q test -Dtest=AlertFormatterTest
+recovery: The agent drafts the messages. A developer edits the wording and pushes the commit to the same branch.

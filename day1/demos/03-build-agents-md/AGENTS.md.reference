@@ -1,0 +1,24 @@
+# AGENTS.md
+
+Personal Expense Tracker: a plain Java 21 library that records expenses and totals them by category. Maven and JUnit 5 only, no Spring Boot.
+
+## Layout
+- `src/main/java/com/example/expensetracker`: production code (Expense, Category, ExpenseRepository, InMemoryExpenseRepository, ExpenseService)
+- `src/test/java/com/example/expensetracker`: JUnit 5 tests
+- `pom.xml`: Maven build, Java 21 release
+
+## Commands
+- Build and test: `mvn -q test` (run from the repository root; no output means success)
+- Run one test class: `mvn -q test -Dtest=ExpenseServiceTest`
+
+## Conventions
+- Plain Java 21 and JUnit 5. Keep new code in the package `com.example.expensetracker`.
+- Write a test for each new public method on `ExpenseService`.
+
+## Boundaries
+- Do not add dependencies to `pom.xml` without approval.
+- Never commit secrets or real financial data.
+- Do not edit existing tests to make them pass.
+
+## Verification
+Done means `mvn -q test` passes and the change is summarized in one line.
