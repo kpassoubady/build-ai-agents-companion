@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Gap Decision Points After a Green Mutation Run",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "10-gap-decision-points.html"
+  },
+  "lanes": [
+    { "id": "run", "label": "Mutation run" },
+    { "id": "second", "label": "Decision point 1: second tool" },
+    { "id": "manual", "label": "Decision point 2: manual", "variant": "exception" }
+  ],
+  "mainPath": ["mutate", "green", "gap", "review", "addtest", "proof"],
+  "nodes": [
+    { "id": "mutate", "lane": "run", "col": 0, "type": "backend", "label": "Change > 0 to >= 0", "sublabel": "rerun the tests" },
+    { "id": "green", "lane": "run", "col": 1, "type": "cloud", "label": "Tests stay green" },
+    { "id": "gap", "lane": "run", "col": 2, "type": "security", "label": "Gap found", "sublabel": "No test sits exactly on the threshold" },
+    { "id": "review", "lane": "second", "col": 3, "type": "backend", "label": "Read-only custom agent", "sublabel": "tools: ['read', 'search']", "tag": "lists covering test per criterion" },
+    { "id": "addtest", "lane": "second", "col": 4, "type": "frontend", "label": "Add the missing test", "sublabel": "criterion marked MISSING" },
+    { "id": "proof", "lane": "second", "col": 5, "type": "database", "label": "Same mutation fails the suite", "sublabel": "proof" },
+    { "id": "status", "lane": "manual", "col": 3, "type": "external", "label": "git status", "sublabel": "run weakened an existing test" },
+    { "id": "revert", "lane": "manual", "col": 4, "type": "external", "label": "git checkout -- <file>", "sublabel": "then mvn -q test" }
+  ],
+  "edges": [
+    { "from": "mutate", "to": "green", "variant": "emphasis" },
+    { "from": "green", "to": "gap", "variant": "emphasis" },
+    { "from": "gap", "to": "review", "label": "missing boundary test", "variant": "emphasis" },
+    { "from": "review", "to": "addtest", "variant": "emphasis" },
+    { "from": "addtest", "to": "proof", "variant": "emphasis" },
+    { "from": "gap", "to": "status", "label": "out-of-scope edit", "variant": "security" },
+    { "from": "status", "to": "revert", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "amber", "title": "Cost", "items": ["One more review step, so spend it where a boundary matters"] },
+    { "dot": "rose", "title": "Same rule for", "items": ["Formatters", "git diff", "mvn", "Tasks that touch security or personal data"] }
+  ]
+}

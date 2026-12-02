@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3a27a251-d43c-4888-b784-70c1b1c531e5",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/kangs/code/github/build-ai-agents-companion/day2/diagrams/interactive/10-gap-decision-points.spec.json",
+  "output": "/Users/kangs/code/github/build-ai-agents-companion/day2/diagrams/interactive/10-gap-decision-points.html",
+  "specification": {
+    "sha256": "bafad1a427edbaf7de31681c753ac1146b6616d4ebe069b7cff83ab13318b3ff",
+    "bytes": 2449
+  },
+  "artifact": {
+    "sha256": "2c95b7915b169179e1b1846358a596ce939267db73998152156f9bb18318393c",
+    "bytes": 839124
+  }
+}

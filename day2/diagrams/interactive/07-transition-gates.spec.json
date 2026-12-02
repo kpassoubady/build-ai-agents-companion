@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Three Transitions, Three Decisions",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "07-transition-gates.html"
+  },
+  "lanes": [
+    { "id": "work", "label": "Plan to pull request" },
+    { "id": "outcome", "label": "After the last gate" },
+    { "id": "back", "label": "Sent back", "variant": "exception" }
+  ],
+  "mainPath": ["plan", "gate1", "impl", "gate2", "review", "gate3", "pr"],
+  "nodes": [
+    { "id": "plan", "lane": "work", "col": 0, "type": "backend", "label": "Plan" },
+    { "id": "gate1", "lane": "work", "col": 1, "type": "security", "label": "Plan to implementation", "sublabel": "Approve or request changes" },
+    { "id": "impl", "lane": "work", "col": 2, "type": "backend", "label": "Implementation" },
+    { "id": "gate2", "lane": "work", "col": 3, "type": "security", "label": "Implementation to review", "sublabel": "Send to review, or revert" },
+    { "id": "review", "lane": "work", "col": 4, "type": "backend", "label": "Review" },
+    { "id": "gate3", "lane": "work", "col": 5, "type": "security", "label": "Review to pull request", "sublabel": "Accept, revise, or reject" },
+    { "id": "pr", "lane": "outcome", "col": 5, "type": "external", "label": "Pull request" },
+    { "id": "amend", "lane": "back", "col": 1, "type": "frontend", "label": "Amend the plan", "sublabel": "revert and amend" }
+  ],
+  "edges": [
+    { "from": "plan", "to": "gate1", "variant": "emphasis" },
+    { "from": "gate1", "to": "impl", "label": "approve", "variant": "emphasis" },
+    { "from": "impl", "to": "gate2", "variant": "emphasis" },
+    { "from": "gate2", "to": "review", "label": "send to review", "variant": "emphasis" },
+    { "from": "review", "to": "gate3", "variant": "emphasis" },
+    { "from": "gate3", "to": "pr", "label": "accept", "variant": "emphasis" },
+    { "from": "gate1", "to": "amend", "label": "request changes", "variant": "security" },
+    { "from": "gate2", "to": "amend", "label": "revert and amend the plan", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Plan to implementation: evidence", "items": ["Six sections", "A command per criterion", "Open questions reads None"] },
+    { "dot": "emerald", "title": "Implementation to review: evidence", "items": ["Tests failed first, then passed", "Changed files match the plan"] },
+    { "dot": "violet", "title": "Review to pull request: evidence", "items": ["Every finding cites the plan", "Gaps are listed"] },
+    { "dot": "rose", "title": "Keep control", "items": ["The reviewer recommends. You decide.", "Editing the plan after approval breaks the approval record"] }
+  ]
+}
