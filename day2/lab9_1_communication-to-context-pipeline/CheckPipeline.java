@@ -42,6 +42,10 @@ public class CheckPipeline {
         PLANTED.put("weekly report has", Set.of("partly", "not-found"));
     }
 
+    // The pair declares its path in claim-check.md with a line "Path: fallback" or "Path: copilot".
+    static final Pattern PATH_LINE = Pattern.compile("(?i)^Path:\\s*(copilot|fallback)\\s*$");
+    static final double PLANTED_OVERLAP = 0.6;
+
     static int fails = 0;
 
     record Claim(String id, String text, int from, int to, String verdict) {}
@@ -67,8 +71,9 @@ public class CheckPipeline {
         List<String> source = Files.readAllLines(sourcePath);
         List<String> terms = Files.readAllLines(termsPath).stream().filter(s -> !s.isBlank()).toList();
 
-        boolean fallback = isPreparedDraft(dir.resolve("source/draft-summary.md"));
-        Map<String, Claim> claims = checkClaims(source, Files.readAllLines(claimPath), fallback);
+        List<String> claimLines = Files.readAllLines(claimPath);
+        List<String> draftBullets = checkPath(dir, claimLines);
+        Map<String, Claim> claims = checkClaims(source, claimLines, draftBullets);
         checkBrief(source, claims, Files.readAllLines(briefPath));
         checkPlacement(terms, Files.readAllLines(briefPath), Files.readAllLines(placementPath));
 
@@ -101,6 +106,53 @@ public class CheckPipeline {
 
     // ---- claim-check.md ----
 
+    /**
+     * Reads the declared path. Fallback: the shipped draft summary must be present and unedited, and its bullets are
+     * returned so the planted errors can be judged. Copilot: the pair's own summary must be saved at
+     * source/copilot-summary.md, and no planted errors apply. Returns null when no planted-error gate applies.
+     */
+    static List<String> checkPath(Path dir, List<String> claimLines) throws IOException {
+        String path = null;
+        for (String l : claimLines) {
+            Matcher m = PATH_LINE.matcher(l.trim());
+            if (m.matches()) {
+                path = m.group(1).toLowerCase(Locale.ROOT);
+                break;
+            }
+        }
+        if (path == null) {
+            fail("claim-check.md declares your path",
+                    "Add the line 'Path: copilot' or 'Path: fallback' under the title (replace the [CHOOSE: ...] placeholder).");
+            return null;
+        }
+        Path draft = dir.resolve("source/draft-summary.md");
+        if (path.equals("fallback")) {
+            if (!isPreparedDraft(draft)) {
+                fail("fallback path: source/draft-summary.md is the prepared draft, unedited",
+                        "The file is missing or was edited. Restore it from the lab start folder; do not change the summary you check.");
+                return null;
+            }
+            pass("path: fallback (prepared draft summary, unedited)");
+            List<String> bullets = new ArrayList<>();
+            for (String l : Files.readAllLines(draft)) {
+                if (l.trim().startsWith("- ")) {
+                    bullets.add(l.trim().toLowerCase(Locale.ROOT));
+                }
+            }
+            return bullets;
+        }
+        Path own = dir.resolve("source/copilot-summary.md");
+        long lines = Files.isRegularFile(own)
+                ? Files.readAllLines(own).stream().filter(x -> !x.isBlank()).count() : 0;
+        if (lines >= 3) {
+            pass("path: copilot (your summary is saved in source/copilot-summary.md)");
+        } else {
+            fail("copilot path: your summary is saved in source/copilot-summary.md",
+                    "Paste the summary Copilot gave you into start/source/copilot-summary.md (at least 3 non-blank lines), so the claim table can be traced to it.");
+        }
+        return null;
+    }
+
     static boolean isPreparedDraft(Path draft) throws IOException {
         if (!Files.isRegularFile(draft)) {
             return false;
@@ -118,7 +170,8 @@ public class CheckPipeline {
         }
     }
 
-    static Map<String, Claim> checkClaims(List<String> source, List<String> file, boolean fallback) {
+    static Map<String, Claim> checkClaims(List<String> source, List<String> file, List<String> draftBullets) {
+        boolean fallback = draftBullets != null;
         Map<String, Claim> claims = new LinkedHashMap<>();
         List<String> problems = new ArrayList<>();
         int nonSupported = 0;
@@ -179,7 +232,7 @@ public class CheckPipeline {
             for (Map.Entry<String, Set<String>> e : PLANTED.entrySet()) {
                 boolean found = false;
                 for (Claim c : claims.values()) {
-                    if (c.text().toLowerCase(Locale.ROOT).contains(e.getKey())) {
+                    if (coversPlanted(c.text(), e.getKey(), draftBullets)) {
                         found = true;
                         if (!e.getValue().contains(c.verdict())) {
                             missed.add(c.id() + " (" + shorten(c.text()) + ") is marked " + c.verdict()
@@ -205,6 +258,42 @@ public class CheckPipeline {
             pass(nonSupported + " claim(s) flagged as partly supported or not found");
         }
         return claims;
+    }
+
+    /**
+     * A claim row is judged against a planted error only if it contains the key phrase AND most of its own
+     * significant words come from the draft bullet that holds the key. A correct claim that merely uses the same
+     * word elsewhere is left alone.
+     */
+    static boolean coversPlanted(String claimText, String key, List<String> draftBullets) {
+        String claim = claimText.toLowerCase(Locale.ROOT);
+        if (!claim.contains(key)) {
+            return false;
+        }
+        for (String bullet : draftBullets) {
+            if (!bullet.contains(key)) {
+                continue;
+            }
+            Set<String> bulletWords = significantWords(bullet);
+            Set<String> claimWords = significantWords(claim);
+            if (claimWords.isEmpty()) {
+                return true;
+            }
+            long shared = claimWords.stream().filter(bulletWords::contains).count();
+            if ((double) shared / claimWords.size() >= PLANTED_OVERLAP) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static Set<String> significantWords(String s) {
+        Set<String> words = new java.util.LinkedHashSet<>();
+        Matcher m = Pattern.compile("[a-z0-9]{4,}").matcher(s.toLowerCase(Locale.ROOT));
+        while (m.find()) {
+            words.add(m.group());
+        }
+        return words;
     }
 
     static String verify(List<String> source, String lines, String evidence, String verdict) {

@@ -2,7 +2,7 @@
 
 Turn a supplied incident email thread into a verified development brief and a context-placement table, checking every claim of a summary against the source.
 
-Time: 30 minutes. Format: pairs, one driver and one navigator, swapping at the midpoint.
+Time: 30 minutes, of which the first 2.5 are the instructor briefing on the lab slide, so the clock below runs 27.5 minutes. Format: pairs, one driver and one navigator, swapping at the midpoint.
 
 ---
 
@@ -67,15 +67,15 @@ The check fails on `start/` because the templates are unfinished. Work inside `s
 
 | Minutes | Activity |
 | :--- | :--- |
-| 0 to 3 | Read the thread once alone. Mark every owner, decision and open question you find |
-| 3 to 8 | Get the summary (Task 1) |
-| 8 to 20 | Check claims against the source (Task 2) |
-| 20 to 25 | Write the brief (Task 3) and the placement table (Task 4) |
-| 25 to 30 | Run `check.sh`, fix what it names, share out |
+| 0 to 2 | Read the thread once alone. Mark every owner, decision and open question you find |
+| 2 to 7 | Get the summary (Task 1) |
+| 7 to 19 | Check claims against the source (Task 2) |
+| 19 to 24 | Write the brief (Task 3) and the placement table (Task 4) |
+| 24 to 27.5 | Run `check.sh`, fix what it names, share out |
 
 ## Task 1: Get the Summary
 
-Copilot path: ask Copilot for the summary and copy its text into a scratch file. Fallback path: open `start/source/draft-summary.md`. Do not edit the summary. Any citations Copilot attaches are places to look, not evidence.
+Copilot path: ask Copilot for the summary and paste its text into `start/source/copilot-summary.md`, then write `Path: copilot` under the title of `claim-check.md`. Fallback path: open `start/source/draft-summary.md` and write `Path: fallback` in the same place. Do not edit `draft-summary.md`: the check fails if it is changed or missing. Any citations Copilot attaches are places to look, not evidence.
 
 ## Task 2: Check Every Claim
 

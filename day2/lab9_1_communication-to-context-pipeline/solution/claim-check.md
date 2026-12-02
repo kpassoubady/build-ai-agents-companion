@@ -1,5 +1,7 @@
 # Claim check
 
+Path: fallback
+
 Source: `source/incident-thread.txt`. Line numbers are the physical lines of that file (`nl -ba source/incident-thread.txt`). Claims C1 to C12 come from `source/draft-summary.md`. Claims C13 and C14 are facts the summary missed, added from the source.
 
 | ID | Claim | Source line | Evidence | Verdict |
