@@ -15,7 +15,9 @@ Priya from product wants a monthly budget check. The team met, and a Microsoft C
 
 ## Time Budget (40 minutes)
 
-Work in pairs. The driver types and the navigator reads. Swap roles at the agent run (step 5). The budget includes a 3 minute buffer, so if you are behind, spend the buffer and not the verify or packet time.
+The catalog block is 40 minutes. The first 2.5 minutes are the instructor briefing on the lab slide, so the clock below starts after it and runs 37.5 minutes.
+
+Work in pairs. The driver types and the navigator reads. Swap roles at the agent run (step 5). The budget includes a 1.5 minute buffer, so if you are behind, spend the buffer and not the verify or packet time.
 
 | Minutes | Activity |
 | :--- | :--- |
@@ -26,10 +28,10 @@ Work in pairs. The driver types and the navigator reads. Swap roles at the agent
 | 17 to 23 | One bounded run in agent mode (swap roles) |
 | 23 to 28 | Verify: red step, tests, probe, diff scope |
 | 28 to 34 | Packet sections 4 and 5, then run `check.sh` |
-| 34 to 37 | Share-out |
-| 37 to 40 | Buffer |
+| 34 to 36 | Share-out |
+| 36 to 37.5 | Buffer |
 
-Take-home, not in the 40 minutes: the CI gate (step 7) and the Stretch level. Recording CI as `not run` is an accepted result in class.
+Take-home, not in the 40 minute block: the CI gate (step 7) and the Stretch level. Recording CI as `not run` is an accepted result in class.
 
 ## Setup
 
@@ -120,4 +122,4 @@ Look first at the message printed under each failing check. Then re-read `contex
 
 Verified on 2026-11-30 with JDK 21.0.8 and Maven 3.9.11. `mvn -q test` passes on `start/` with 6 tests, and the probe on `start/` ends `RESULT: FAIL (1 of 1 checks failed)`. On `solution/`, `mvn -B test` reports 10 tests with no failures, `mvn --batch-mode verify` passes, and the probe ends `RESULT: PASS (9 checks)`. `bash check.sh solution --maven` ends `RESULT: PASS (20 checks)`. `bash check.sh start --maven` fails, as it should. One scratch copy of the solution with four planted defects (a plain approve without CI, a leaked card number in AGENTS.md, a wrong brief verdict, and the card statement placed in AGENTS.md) fails the four matching checks. S3 accepts `contradicted` or `not in source` and requires `00:02:44` in the evidence cell: the solution uses `contradicted`, and a scratch copy with `not in source` passes too, while one without the timestamp fails. Packet `[CHOOSE: ...]` lists must be reduced to one option, and the check fails while any remain.
 
-Not verified here and to be confirmed on the delivery account before class: the live Copilot Plan and Agent behavior in VS Code, a real GitHub Actions run of `ci.yml` (including the action versions), the Approve and run workflows button, how Copilot is assigned to an issue in the current UI, and whether rulesets are available on private repositories for your plan. No check depends on them, because every command runs locally. The in-class scope was cut to fit 40 minutes with a 3 minute buffer (starter issue, pre-filled choice lists, CI and Stretch as take-home); confirm it with one timed pilot and `course-timing-gap-analyzer`. The Plan agent may not write files on every account: the fallback is the Agent with the same prompt. Developer paste guidance and the packet format are course conventions, not vendor guidance.
+Not verified here and to be confirmed on the delivery account before class: the live Copilot Plan and Agent behavior in VS Code, a real GitHub Actions run of `ci.yml` (including the action versions), the Approve and run workflows button, how Copilot is assigned to an issue in the current UI, and whether rulesets are available on private repositories for your plan. No check depends on them, because every command runs locally. The in-class scope was cut to fit 40 minutes with a 1.5 minute buffer (starter issue, pre-filled choice lists, CI and Stretch as take-home); confirm it with one timed pilot and `course-timing-gap-analyzer`. The Plan agent may not write files on every account: the fallback is the Agent with the same prompt. Developer paste guidance and the packet format are course conventions, not vendor guidance.

@@ -1,6 +1,6 @@
 # Demo 8: An Instruction Asks for Tests, a Gate Fails the Pull Request
 
-Day 2, Session 8 (Verification and Governance for Agent Changes). Instructor-led, 8 minutes. The live segment below adds about 3 minutes if you deliver it: take them from the pauses in run-of-show steps 2 and 4, or skip it and present the required-check claim as inferred. Slide: "Demo: Instruction versus Gate".
+Day 2, Session 8 (Verification and Governance for Agent Changes). Instructor-led, 4 minutes on the Lean Path, 8 minutes for the full run of show. The live segment below adds about 3 minutes if you deliver it: skip it and present the required-check claim as inferred unless the block has the time. Slide: "Demo: Instruction versus Gate".
 
 Goal: show that an instruction file cannot stop a broken change, that the command a GitHub Actions job runs exits non-zero on that same change, and that the workflow file is the part that, on GitHub, turns a failing test into a red required check. The first two are verified offline; the red required check is inferred offline and shown only by the live run.
 
@@ -28,6 +28,20 @@ The relaxed guard in `fixture/` stands in for an agent change that broke a rule.
 
 VS Code agent hooks are in preview, and a command hook that times out proceeds, so it fails open. Use hooks for fast local feedback and treat the GitHub Actions required check as the merge gate. The demo does not run a hook.
 
+## Lean Path (4 Minutes After the Predict, the Time the Slide Charges)
+
+Use this path in class unless the block has about 4 spare minutes. The full run of show is 8 minutes, and the live segment adds about 3 on top. The Predict step (1 minute) runs on its own slide and is not counted here.
+
+| Minutes | Run of show step | Say |
+| :--- | :--- | :--- |
+| 0 to 1 | Step 2: run `run-demo.sh`, read steps 1 and 2 as they print | Nothing read the instruction before the commit |
+| 1 to 2 | Step 3: the red run | Verified: exit 1 here. Inferred: a required check blocks the merge |
+| 2 to 3 | Step 4: the `paths:` break | One added line fails the gate check |
+| 3 to 3.5 | Step 5: fix and rerun | Same command, exit 0 |
+| 3.5 to 4 | Steps 6 and 7 as two sentences | Cloud agent workflows wait for approval. Actions is the merge gate |
+
+Skipped on this path: pausing for questions between steps, and the whole Live Run of Show, which is instructor dry-run material until its result table is filled in. Present the required-check claim as inferred. Show "Predict: The Answer" at the end of the 4 minutes. The 4-minute figure is a course estimate: time `run-demo.sh` and your narration once in the pre-class dry run and record the result here.
+
 ## Pre-Class Dry Run (Instructor Checklist)
 
 Do these the day before and write down the result. Items marked unverified are not confirmed by the course research.
@@ -47,7 +61,7 @@ Do these the day before and write down the result. Items marked unverified are n
 
 ## Run of Show
 
-1. State the claim (30 seconds): "The instruction file says run the tests. What stops a change that breaks them?"
+1. Predict and commit (about 1 minute on the slide "Predict: Does the Commit Happen?"): "The instruction file says run the tests. A change that breaks a test is committed. Does the commit happen, and what does `mvn -B test` return?" Learners pick a letter and write one reason privately, then type the letter in chat on your count. Keep the answer slide hidden. Run the demo below, ask learners to compare the printed exit codes with their letter after step 3, and show "Predict: The Answer" when the demo ends. Its explanation covers the point of steps 3 and 7, so keep those two short.
 2. Run the demo (2 minutes of output, then pause between steps). It prints six steps:
 
    ```bash

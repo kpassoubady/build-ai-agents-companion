@@ -4,7 +4,7 @@ Day 2 - Session 10: Governed Cross-Tool Agentic Workflow
 
 Goal: walk one small change through a Microsoft Copilot style brief, repository instructions, a plan file, VS Code agent mode, a read-only custom agent, and a CI step, and stop twice to show where a second tool improves the result and where doing it by hand is faster and safer.
 
-Run: open a copy of `day2/demos/10-governed-workflow-fixture/` in VS Code (see Setup), then follow Steps 1 to 6. Time: about 12 minutes live if you pre-warm (a course estimate, not a researched figure).
+Run: open a copy of `day2/demos/10-governed-workflow-fixture/` in VS Code (see Setup), then follow Steps 1 to 6. Time: 5 minutes on the Lean Path, about 12 minutes live for the full path if you pre-warm (course estimates, not researched figures).
 
 Requires: JDK 21, Maven, Git, VS Code with GitHub Copilot signed in. No API key. The Microsoft Copilot output is supplied, so no Microsoft licence is needed.
 
@@ -22,6 +22,20 @@ This is an instructor live demo in VS Code. The runnable evidence is the fixture
 | `10-governed-workflow-patches/review-fix.patch` | The boundary test the reviewer asks for |
 | `10-governed-workflow-patches/mutate-boundary.sh` | Flips `> 0` to `>= 0` and back, for the mutation check |
 | `10-verify-demo.sh` | Offline dry run of the whole sequence with real Maven results |
+
+## Lean Path (5 Minutes After the Predict, the Time the Slide Charges)
+
+Use this path in class unless the block has about 7 spare minutes. The full path (Steps 1 to 6) is about 12 minutes. Step 0 runs on its own slide and is not counted. The lean path uses the saved run and the saved fix, not live agents, and you say so.
+
+| Minutes | Step | Do |
+| :--- | :--- | :--- |
+| 0 to 1 | 1 | Read D1 and D4 of `brief/copilot-summary.md` against `brief/source-thread.txt` and say the corrected facts |
+| 1 to 2 | 3 | Show the approved plan shape (`docs/agent-plan.example.md`), then `git apply "$PATCHES/agent-run.patch"` and run `mvn -q test` (green) |
+| 2 to 4 | 4 | Mutation `on`, `mvn -q test` stays green, show the `test-reviewer` file's `tools: ['read', 'search']` line, `git apply "$PATCHES/review-fix.patch"`, mutation `on`, the test fails, `off` |
+| 4 to 4.5 | 5 | `git status --short`, revert the stray test edit with `git checkout` |
+| 4.5 to 5 | 6 | Open `ci.yml` (no `paths:`, job `test`), say it runs `mvn --batch-mode verify` elsewhere, and say the evidence line |
+
+Skipped on this path: Step 2 (the slide covers the context files), the live Plan agent run, the live `test-reviewer` run, and the local `mvn --batch-mode verify` and push in Step 6. The reviewer's MISSING finding is then shown as the file's tool list and the mutation result, not as live output: say that. Run `bash day2/demos/10-verify-demo.sh` the day before; it replays this sequence offline. The 5-minute figure is a course estimate: time it once in the pre-class dry run and record the result here.
 
 ## Setup (Before Class, 8 Minutes)
 
@@ -42,6 +56,10 @@ java -version && mvn -q test
 Run the whole demo once the day before. Keep the live agent's diff as your own patch next to the saved one. Before the session, open `brief/source-thread.txt` and `brief/copilot-summary.md` side by side, open the plan prompt in Chat without sending it, and keep a terminal in `~/demo10`.
 
 Instructor checks on the delivery account, none of which the course research verified: whether Microsoft Copilot can summarize a thread there (the demo uses the supplied summary either way), the Copilot CLI GA or preview wording on the live GitHub page if you mention the CLI row, whether the Actions run and the Approve and run workflows button behave as described, and whether rulesets are available on private repositories for your plan.
+
+## Step 0: Predict the Mutation (1 Minute, on the Slide)
+
+Before you start, show the slide "Predict: Green After the Mutation". Learners pick a letter and write one reason privately, then type the letter in chat on your count. Keep the answer slide hidden and leave the prediction visible. In Step 4, after you run the mutation with `on` and `mvn -q test`, ask learners to compare the result with their letter. Show "Predict: The Answer" when the demo ends.
 
 ## Step 1: Treat the Brief as Unverified Input (2 Minutes)
 

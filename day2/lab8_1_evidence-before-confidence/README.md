@@ -2,7 +2,7 @@
 
 Prove a bug with a failing test, direct Copilot to repair it under a retry limit of two, check the diff for unrelated changes, then build the gate that decides whether an agent-written change can merge.
 
-Time: 60 minutes. Format: pairs. The pair also supplies the second reviewer role in Part B.
+Time: 60 minutes, of which the first 2.5 are the instructor briefing on the lab slide, so the clock below runs 57.5 minutes. Format: pairs. The pair also supplies the second reviewer role in Part B.
 
 ---
 
@@ -38,7 +38,7 @@ By the end of the lab you can:
 
 The `solution/` files were written by hand to model a finished lab. They are not Copilot output. Your numbers and wording will differ.
 
-## Setup (5 Minutes)
+## Setup (4 Minutes)
 
 You need JDK 21, Maven, Git, and VS Code with GitHub Copilot signed in. From the companion repository root:
 
@@ -73,17 +73,19 @@ Rules for the whole lab:
 
 | Minutes | Activity |
 | :--- | :--- |
-| 0 to 5 | Setup and baseline build |
-| 5 to 15 | Part A: write the failing test and confirm red |
-| 15 to 30 | Part A: repair with Copilot, retry limit of two |
-| 30 to 37 | Part A: rerun the full suite and inspect the diff |
-| 37 to 47 | Part B: workflow job, review rule, CODEOWNERS |
-| 47 to 55 | Part B: governance matrix for your change and pull request 14 |
-| 55 to 60 | Merge decision, `check.sh`, share-out |
+| 0 to 4 | Setup and baseline build (A1 and B3 below are the long parts: keep to their times) |
+| 4 to 12 | Part A: write the failing test and confirm red (A1) |
+| 12 to 27 | Part A: repair with Copilot, retry limit of two (A2) |
+| 27 to 33 | Part A: rerun the full suite and inspect the diff (A3) |
+| 33 to 43 | Part B: workflow job, review rule, CODEOWNERS (B1 and B2) |
+| 43 to 53 | Part B: governance matrix for your change and pull request 14 (B3) |
+| 53 to 57.5 | Merge decision and `check.sh` (B4, 3 minutes), share-out (1.5 minutes) |
+
+The section headings below add up to the same 57.5 minutes. They are course estimates and have not been timed with a pair.
 
 ## Part A: Evidence Before Confidence
 
-### A1. Write the failing test and confirm red (10 minutes)
+### A1. Write the failing test and confirm red (8 minutes)
 
 1. Read `lab/bug-report.md` and open `src/main/java/com/example/expensetracker/ExpenseService.java`. Do not change it.
 2. Create `src/test/java/com/example/expensetracker/MonthBoundaryTest.java` with at least two tests: one expense dated on the first day of November 2026 and one dated on the last day. Assert the exact total.
@@ -109,7 +111,7 @@ Judgment point: if your test fails for a reason other than the missing boundary 
 
 The limit of two is a prompt convention, not a platform setting. You enforce it by counting.
 
-### A3. Rerun and inspect the diff (7 minutes)
+### A3. Rerun and inspect the diff (6 minutes)
 
 1. Run the full suite again.
 
@@ -143,14 +145,16 @@ Judgment point: before you edit, say aloud why the incomplete job would be green
 
 The approve-and-run step matters because workflows do not run automatically on Copilot cloud agent pull requests. A person with write access reads the diff, starting with `.github/workflows/`, and then clicks Approve and run workflows. Until then a required check has no result and the pull request cannot merge.
 
-### B3. Review pull request 14 and fill the matrix (14 minutes)
+### B3. Review pull request 14 and fill the matrix (10 minutes)
 
 1. Read `lab/allowed-paths.md` and `lab/scenario-pr.md`.
 2. As the second reviewer, fill `lab/reviewer-record.md`. Decide whether you would click Approve and run workflows, and say why.
 3. Fill `lab/governance-matrix.md`: one row for your Part A change and one for each file in pull request 14. For each row decide whether the path is allowed, the risk, the approver, the evidence needed, and a verdict.
 4. Look for anything in the pull request that would make the gate pass without proving the code is correct.
 
-### B4. Decide and justify (5 minutes)
+To fit 10 minutes, split the six matrix rows: the driver fills the three rows for your change and the first two files of pull request 14, the navigator fills the rest, then swap and read each other's rows. Agree the row where you disagree most: that is your share-out fact.
+
+### B4. Decide and justify (3 minutes)
 
 1. In the Decision section of the matrix, choose merge, merge after escalation, or do not merge for pull request 14.
 2. Write two to four sentences that cite rows of the table. Say what you would send back to the agent or the requester.
@@ -175,7 +179,7 @@ bash "$LAB/check.sh" ~/lab-8-1
 - Your verification log shows a red run, at most two repair attempts, a green run, and a diff review.
 - Your matrix ends in a merge decision that a reviewer could verify from the evidence in the table.
 
-## Share-Out (Last 2 Minutes)
+## Share-Out (Last 1.5 Minutes)
 
 Each pair gives three facts from its workspace: the failure message of your red run, the number of attempts Copilot needed, and the one row of the matrix where you and your partner disagreed.
 

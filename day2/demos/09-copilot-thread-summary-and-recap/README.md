@@ -1,6 +1,6 @@
 # Demo: Summarise an Incident Thread, Recap a Meeting, Check the Source
 
-Day 2, Session 9 (Microsoft Copilot for Developer Communication Workflows). Instructor-led. Prepared mode about 8 minutes; live mode about 12 minutes plus a meeting held earlier. Slides: "Demo: Outlook Thread Summary" and "Demo: Teams Recap and Settings".
+Day 2, Session 9 (Microsoft Copilot for Developer Communication Workflows). Instructor-led. Lean Path about 9 minutes (Outlook 5, Teams 4, prepared mode); full prepared mode about 8 minutes; live mode about 12 minutes plus a meeting held earlier. Slides: "Demo: Outlook Thread Summary" and "Demo: Teams Recap and Settings".
 
 Goal: summarise a prepared incident thread and meeting, then trace every claim in each summary to a line of the supplied text and see which claims, and which sensitive terms, do not belong in an issue.
 
@@ -28,6 +28,18 @@ All people, customers, hosts and keys in `source/` are fictional. The "key" is a
 | `ClaimTrace.java` | Offline check of citations, summary coverage and leaks. Does not derive verdicts |
 | `run-claim-check.sh` | Short wrapper: `./run-claim-check.sh email` or `transcript` |
 | `captures/live-capture-TEMPLATE.md` | Placeholder for one real Copilot capture, to be filled by the instructor |
+
+## Lean Path (about 9 Minutes in Two Slides, the Time the Slides Charge)
+
+Use prepared mode. The slide "Demo: Outlook Thread Summary" carries run-of-show steps 1 and 2 (5 minutes below). The slide "Demo: Teams Recap and Settings" carries steps 3 and 4 (about 4 minutes prepared); it is no longer marked reference only, because the catalog requires the Teams recap. Live mode needs a thread sent and a meeting held earlier, so it is not on the lean path.
+
+| Minutes | Step | What the room sees |
+| :--- | :--- | :--- |
+| 0 to 1 | 1 (prepared) | Open `summaries/outlook-thread-summary.md`. Learners circle one claim they would paste into an issue |
+| 1 to 4 | 2 | Say the table is hand-built, run `./run-claim-check.sh email`, read the two `NOT-IN-SOURCE` rows and the three `LEAK` lines |
+| 4 to 5 | | Name the wrong-owner and dropped-condition failures from the table, and say the summaries are not Copilot output |
+
+Teams half (prepared mode): step 3, open `summaries/teams-recap.md` and show `transcription-settings.md` (2 minutes), then step 4, run `./run-claim-check.sh transcript` (2 minutes). Step 5 (break the check) is optional and adds 1 minute. The figures are course estimates: time it once in the pre-class dry run and record the result here. No real Microsoft Copilot output is committed (see the note above), so say plainly that prepared mode is supplied text.
 
 ## Before Class
 

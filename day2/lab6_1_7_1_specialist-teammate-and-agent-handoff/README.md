@@ -15,17 +15,19 @@ Your team keeps the Personal Expense Tracker. You want two kinds of help from Co
 
 ## Time Budget (40 minutes)
 
+The catalog block is 40 minutes. The first 2.5 minutes are the instructor briefing on the lab slide, so the clock below starts after it and runs 37.5 minutes.
+
 | Minutes | Activity |
 | :--- | :--- |
-| 0 to 3 | Alone: read `tasks/supplied-tasks.md`, choose a role, read `templates/agent-template.md` |
-| 3 to 10 | Part A: write your agent file and confirm it loads in the agent picker |
-| 10 to 20 | Part A: run Task 1 and Task 2, fill in `reports/capability-report.md` |
-| 20 to 30 | Part B: build `lab-planner`, write the plan, read it and approve it |
-| 30 to 35 | Part B: review the plan in a fresh session, fill in `reports/handoff-record.md` |
-| 35 to 38 | Run `bash check.sh start` and fix what it reports |
-| 38 to 40 | Share-out |
+| 0 to 2 | Alone: read `tasks/supplied-tasks.md`, choose a role, read `templates/agent-template.md` |
+| 2 to 9 | Part A: write your agent file and confirm it loads in the agent picker |
+| 9 to 19 | Part A: run Task 1 and Task 2, fill in `reports/capability-report.md` |
+| 19 to 29 | Part B: build `lab-planner`, write the plan, read it and approve it |
+| 29 to 34 | Part B: review the plan in a fresh session, fill in `reports/handoff-record.md` |
+| 34 to 36 | Run `bash check.sh start` and fix what it reports |
+| 36 to 37.5 | Share-out |
 
-Work in pairs. The driver types into Copilot Chat. The navigator reads every tool call aloud and writes the evidence column. Swap at minute 20.
+Work in pairs. The driver types into Copilot Chat. The navigator reads every tool call aloud and writes the evidence column. Swap at minute 19.
 
 ## Setup
 

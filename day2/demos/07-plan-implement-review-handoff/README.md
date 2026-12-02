@@ -1,6 +1,6 @@
 # Demo: Plan, Implement, Review with a Durable File
 
-Day 2, Session 7 (Coordinating Custom Agents without Losing Control). Instructor-led, about 10 minutes. Slide: "Demo: Plan, Implement, Review". Run every command from the root of the `build-ai-agents-companion` repository.
+Day 2, Session 7 (Coordinating Custom Agents without Losing Control). Instructor-led, 5 minutes on the Lean Path, about 10 minutes for the full run of show. Slide: "Demo: Plan, Implement, Review". Run every command from the root of the `build-ai-agents-companion` repository.
 
 Goal: three agents that share nothing except a plan file at an explicit path hand work from planning to implementation to review, and at each transition you see the evidence a developer inspects and the decision a developer makes.
 
@@ -31,6 +31,22 @@ The agent files use the Copilot harness format: `name`, `description`, `tools`. 
 | `fixtures/reviewer-leaky.agent.md` | A reviewer whose text says read-only but whose tools grant edit and execute |
 | `fixtures/month-total-review-uncited.md` | A review that must be rejected |
 | `captured-live-run/CAPTURE-TEMPLATE.md` | Template for the instructor's own captured live run. No capture is committed yet |
+
+## Lean Path (5 Minutes, the Time the Slide Charges)
+
+Use this path in class unless the block has about 6 spare minutes. The full run of show (A to E) is about 10 to 11 minutes. The lean path is the offline replay: supplied plan, implementation and review files checked by the gates. Say so to the room. It shows the gates, not agents handing off.
+
+| Minutes | Step | What the room sees |
+| :--- | :--- | :--- |
+| 0 to 0.5 | A2 | The incomplete plan is `REJECTED, 5 finding(s)` |
+| 0.5 to 1.5 | A3, A4 | The prepared plan passes. You record the approval |
+| 1.5 to 2.5 | B2, B3 | Red (`cannot find symbol`), then green |
+| 2.5 to 3.25 | B5 | A stray `pom.xml` edit fails `check-scope` |
+| 3.25 to 4 | C1 | The leaky reviewer is `REJECTED, 3 finding(s)` |
+| 4 to 4.5 | D | A plan edited after approval fails `verify-approval` |
+| 4.5 to 5 | | State which decisions were yours |
+
+Skipped on this path: A1, B1 and C2 (live agents), B4 (verify-approval and check-scope before the violation), C3 and C4 (review check and the reviewer's commands), and E (the agent-hub chain, which the slide shows). Run `mvn -q test` once before class so the Maven cache is warm. The 5-minute figure is a course estimate: time it in the pre-class dry run and record the result here. The agent handoff through a file is observed only when you run the live steps, and `captured-live-run/CAPTURE-TEMPLATE.md` is still empty.
 
 ## Pre-Class Dry Run (Instructor Checklist)
 

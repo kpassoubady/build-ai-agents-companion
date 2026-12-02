@@ -4,7 +4,7 @@ Day 2 - Session 6: Creating Specialized Custom Agents in VS Code
 
 Goal: Create `.github/agents/java-test-reviewer.agent.md` live, run one review task with the custom agent and with the default agent, and compare tool activity, files changed, and report shape.
 
-Run: copy `day2/demos/06-custom-agent-fixture/` to a working folder and open it in VS Code (see Setup), then follow Steps 1 to 5. Time: about 14 minutes live if you pre-warm (see Pre-Warm Before Class).
+Run: copy `day2/demos/06-custom-agent-fixture/` to a working folder and open it in VS Code (see Setup), then follow Steps 1 to 5. Time: 5 minutes on the Lean Path (Step 1 only), about 14 minutes for the full path if you pre-warm (see Pre-Warm Before Class).
 
 Requires: JDK 21, Maven, VS Code with GitHub Copilot signed in, Copilot harness selected. No other API key.
 
@@ -19,6 +19,19 @@ This is an instructor live demo in VS Code with Copilot, so there is no script t
 | `day2/demos/06-custom-agent-fixture/` | Personal Expense Tracker copy with a deliberately weak `ExpenseServiceTest` |
 | `day2/demos/06-custom-agent-reference/java-test-reviewer.agent.md` | Finished agent file, pasted in only as a fallback |
 | `day2/demos/06-check-agent-file.sh` | Offline check of the agent file text (tools, forbidden fields, sections) |
+
+## Lean Path (5 Minutes, the Time the Slide Charges)
+
+Use this path in class unless the block has at least 9 spare minutes. The full path below (Steps 1 to 5) is about 14 minutes.
+
+| Minutes | Do | Skip |
+| :--- | :--- | :--- |
+| 0 to 2 | Step 1, passes 1 and 2: type the description and the `tools: ['read', 'search']` line live | |
+| 2 to 3.5 | Step 1, passes 3 and 4: paste Instructions and Boundaries from your pre-warm copy and read the Boundaries aloud | Typing them |
+| 3.5 to 4.5 | Step 1.4: run `06-check-agent-file.sh`, then commit | |
+| 4.5 to 5 | Show the agent in the picker | |
+
+Steps 2 to 5 do not run live on this path. After Step 1, settle the Predict slide from your pre-warm run: show the two saved reports and the saved `git status --short` result, and say aloud that they come from the day before and are not live. The slide notes already cover this wording. Step 4's table and the Step 5 boundary probe run live only if the block has the spare minutes. The 5-minute figure is a course estimate: time it once in the pre-warm run and record the result here.
 
 ## Setup (Before Class, 5 Minutes)
 
@@ -50,6 +63,10 @@ Run Steps 1 to 5 once the day before. Save your agent file as `~/java-test-revie
 | D6 | 50 to 53 | `@Disabled` with no reason on `test5` |
 | D7 | all | Names `test1` to `test5` say nothing about behavior |
 | D8 | none | Not tested at all: order of `list()`, `list()` copy that cannot be modified, empty `totalByCategory()`, summing two expenses in one category |
+
+## Step 0: Predict Before You Build (1.5 Minutes, on the Slide)
+
+Show the slide "Predict: What Will the Reviewer Do?". Learners pick a letter and write one reason privately (45 seconds), then type the letter in chat on your count. Do not ask for a prediction of the default agent: it holds every tool and may or may not change files on a given run. Keep the slide's answer hidden. Settle it after Step 3 with the tool activity and `git status --short`, then show "Predict: The Answer", which also serves as the Step 4 debrief.
 
 ## Step 1: Create the Agent Live (6 Minutes)
 
