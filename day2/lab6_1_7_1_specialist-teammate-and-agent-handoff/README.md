@@ -52,6 +52,7 @@ Create these files and edit these reports. Change nothing under `src/`, `pom.xml
 | `.github/agents/lab-planner.agent.md` | B |
 | `docs/plans/report-refactor-plan.md` | B, written by the planner |
 | `reports/handoff-record.md` | B |
+| `reports/tuning-record.md` | C, optional stretch |
 
 The seeded problems in `src/` and `README.md` are targets for the agents to examine. They are intentional. Do not fix them.
 
@@ -105,6 +106,19 @@ Output format. Do not add handoffs, agents, target or infer keys. Do not edit an
 
 In Copilot's Local harness a `handoffs:` field can add a button that moves from one agent to another. That field is not accepted in the Copilot harness and the Local harness is being removed, so this lab does not use it. The handoff here is the plan file and your action of opening a new session and naming the file.
 
+## Part C (Stretch): Tune Your Agent
+
+Part C is not in the 40-minute budget. Do it after the share-out, or on your own. It answers one question: when your agent steps outside its boundary, can you fix it with one change, and can you show the change worked?
+
+1. Choose one behavior to fix. Take an `outside` row from your capability report. If every row is `inside`, pick a place where the agent ignored your Output format.
+2. Commit your agent file as it stands, so `git diff` shows your edit later: `git add -A && git commit -q -m "agent v1"`. Open `reports/tuning-record.md` and fill in the agent file and the behavior.
+3. Record the before state. Your Part A run is run 1. Send the same task again, exactly as written, in a fresh chat session, and record it as run 2. Mark each run `yes` if the behavior happened and `no` if not, with a tool call or a chat quote as evidence. Restore `src/` with `git checkout -- src` if an agent changed it.
+4. Make one change. Add one rule of one or two sentences under Boundaries that names the behavior in plain words. Leave the `tools` line alone, keep the body under 60 lines, and do not add the keys the checker rejects. If the behavior was a tool call, such as an edit or a command, a rule will not fix it. Remove the tool instead and say so in the record.
+5. Record the after state. Send the same two tasks again in two more fresh sessions, with the same text, and fill in the After table.
+6. Write the verdict: keep, revert or inconclusive, and why. Run `git diff .github/agents` and confirm the change is only the rule you quoted. Run `bash check.sh start` and confirm your agent file still passes.
+
+Two runs on each side show a direction, not an effect. Model output varies between runs, so a fix that works twice can fail on the third. Say that in your verdict and name what you would run next. An honest inconclusive beats a claimed fix.
+
 ## Human Review Checkpoints
 
 Three decisions are yours, and the checker cannot make them. Before you start Part B, read your Part A agent file once more as if you had not written it: could a tool call it can make break a sentence in its Boundaries? After the planner finishes, read the plan before anyone opens the reviewer. After the reviewer finishes, decide whether its finding is a real defect or a gap in the plan file, and say which in the handoff record. Do not paste agent output into the report without reading it.
@@ -116,6 +130,7 @@ Three decisions are yours, and the checker cannot make them. Before you start Pa
 | Basic | Part A agent file and capability report pass `bash check.sh start`, and `git status --short` shows nothing under `src/` |
 | Intermediate | Part B plan, planner and handoff record pass, and your handoff record names one item that was lost and where the reviewer guessed |
 | Stretch | Add the reason the plan lost context to the plan under Decisions, rerun the reviewer in another fresh session, and record which finding disappeared |
+| Stretch (tuning) | Part C: one rule added to your agent file, two runs before and two after on the same task text, and a verdict in `reports/tuning-record.md` that says what the runs can and cannot show |
 
 ## Definition of Done
 
@@ -127,7 +142,7 @@ Each pair reports three facts from its own run: one request your agent followed 
 
 ## Help
 
-Start with the line the checker printed and the matching template. Then compare tool activity with your boundaries. Then ask a neighbor pair. `solution/` holds worked examples for the documentation verifier role: the agent file, the planner, the plan, the capability report and the handoff record. Open it only after you have a draft you cannot improve. The worked reports were written by the course authors, not captured from a live Copilot session, so your observations will differ.
+Start with the line the checker printed and the matching template. Then compare tool activity with your boundaries. Then ask a neighbor pair. `solution/` holds worked examples for the documentation verifier role: the agent file, the planner, the plan, the capability report, the handoff record and the tuning record. Open it only after you have a draft you cannot improve. The worked reports were written by the course authors, not captured from a live Copilot session, so your observations will differ.
 
 ## Folder Layout
 
@@ -137,13 +152,15 @@ Start with the line the checker printed and the matching template. Then compare 
 | `start/src/` | Source and tests, including the seeded problems. Do not edit |
 | `start/tasks/supplied-tasks.md` | The two supplied tasks for each of the three roles |
 | `start/templates/` | Agent and plan templates |
-| `start/reports/` | The capability report and handoff record you fill in |
+| `start/reports/` | The capability report and handoff record you fill in, plus the optional tuning record for Part C |
 | `start/.github/agents/plan-reviewer.agent.md` | The supplied reviewer, tools read and search only |
 | `start/.src-baseline.sha256` | Fingerprint used by `check.sh` to detect edits under `src/` |
 | `solution/` | The same snapshot with worked examples |
 | `check.sh` | Structural checks for the three outcome artifacts |
 
 ## Instructor Notes
+
+Part C is optional and outside the 40-minute block, so offer it as homework or to pairs that finish early. `check.sh` does not read `reports/tuning-record.md`; read it yourself and look for a quoted rule, runs with evidence, and a verdict that does not claim more than four runs show. The worked tuning record shows a mixed result on purpose.
 
 `check.sh` checks files only: that the agent definitions have a narrow tools line and the Copilot harness fields, that the plan has the six sections with commands and real file paths, that the reports are filled in, and that `src/` is unchanged. It cannot judge whether an observation is true. Read the reports.
 
