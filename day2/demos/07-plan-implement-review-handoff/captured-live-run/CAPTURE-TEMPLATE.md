@@ -1,8 +1,8 @@
-# Captured Live Run: Template for the Instructor
+# Captured Live Run: Template for Recording Your Own Run
 
 STATUS: NOT CAPTURED. Nothing in this file is real agent output. Do not present it as one until you have run the steps below and filled in every field. Delete this status line only when the capture is real.
 
-Purpose: a recording of a real planner, implementer and reviewer handing work through `docs/plans/month-total-plan.md`, committed with the demo so a later class can see what agents produced and that the same gates pass on it. The offline replay in `README.md` uses supplied files. This capture is the evidence that the handoff happened.
+Purpose: a record of a real planner, implementer and reviewer handing work through `docs/plans/month-total-plan.md`, so you can see what the agents produced and whether the same gates pass on it. The offline replay in `README.md` uses supplied files. This capture is the evidence that a handoff happened.
 
 ## Capture Record (fill in)
 
@@ -29,7 +29,7 @@ cp -R $DEMO/project $WORK/project
 echo $WORK
 ```
 
-1. Open `$WORK/project` in VS Code. Run README steps A1, B1 and C2 in three separate sessions with the prompts given there. Do not paste output from one session into the next.
+1. Open `$WORK/project` in VS Code. Run README Steps 1, 5 and 10 (the live steps) in three separate sessions with the prompts given there. Do not paste output from one session into the next.
 2. Save the agents' files unedited:
 
    ```bash

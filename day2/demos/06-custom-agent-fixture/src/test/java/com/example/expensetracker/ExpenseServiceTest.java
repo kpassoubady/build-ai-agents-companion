@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Deliberately weak test class for the Session 6 demo. It compiles and passes,
- * and it protects almost nothing. Do not fix it before the demo.
+ * and it protects almost nothing. Do not fix it: the review exercise depends on it.
  */
 class ExpenseServiceTest {
 

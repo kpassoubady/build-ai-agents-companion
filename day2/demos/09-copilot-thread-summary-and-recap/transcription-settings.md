@@ -1,6 +1,6 @@
 # Transcription settings: three layers, one table
 
-A Teams recap exists only if transcription was on. Three settings decide that, and the lowest-numbered layer that blocks wins. Confirm the values for the delivery account before class. Do not read them from this file.
+A Teams recap exists only if transcription was on. Three settings decide that, and the lowest-numbered layer that blocks wins. If you run live mode, confirm the values for your own account with your Teams administrator. Do not read them from this file.
 
 Sources: `ms-learn-teams-copilot-meetings-2026`, `ms-support-teams-catchup-2026`, `ms-learn-intelligent-recap-2026`, `ms-learn-recap-no-transcript-2026`.
 
@@ -28,4 +28,4 @@ Sources: `ms-learn-teams-copilot-meetings-2026`, `ms-support-teams-catchup-2026`
 | Recap without a transcript | Scheduled meetings only. Toggle in Meeting options before the meeting, or by the organizer, co-organizer or presenter during it. The summary is a Word file in the organizer's OneDrive, kept 120 days by default. Needs a Copilot licence for the organizer and for attendees who view it. |
 | Encryption | Not available in end-to-end encrypted meetings. |
 | Hosting | Copilot does not work in meetings hosted outside the participant's organisation. |
-| Licence | Pages disagree on exact tiers. Read the label shown in the product on the delivery account. Do not state a licence name from memory. |
+| Licence | Pages disagree on exact tiers. Read the label shown in the product on your account. Do not state a licence name from memory. |

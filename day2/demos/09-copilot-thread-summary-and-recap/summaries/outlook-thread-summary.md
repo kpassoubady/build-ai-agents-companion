@@ -1,6 +1,6 @@
 # Prepared example: thread summary for INC-2417
 
-Illustrative text written for class in the style of an email thread summary. It was not captured from Microsoft Copilot. Use it when no licence is available, or compare it with what Copilot returns live.
+Illustrative text written for the course in the style of an email thread summary. It was not captured from Microsoft Copilot. Use it when no licence is available, or compare it with what Copilot returns live.
 
 - The October totals doubled because the customer's CSV re-import saved every row twice.
 - Marcus owns the fix.

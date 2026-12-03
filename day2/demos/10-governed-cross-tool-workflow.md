@@ -1,47 +1,32 @@
 # Demo 10: One Governed Workflow Across Tools, With Two Decision Points
 
-Day 2 - Session 10: Governed Cross-Tool Agentic Workflow
+Session 10: Governed Cross-Tool Agentic Workflow
 
-Goal: walk one small change through a Microsoft Copilot style brief, repository instructions, a plan file, VS Code agent mode, a read-only custom agent, and a CI step, and stop twice to show where a second tool improves the result and where doing it by hand is faster and safer.
+## Goal
 
-Run: open a copy of `day2/demos/10-governed-workflow-fixture/` in VS Code (see Setup), then follow Steps 1 to 6. Time: 5 minutes on the Lean Path, about 12 minutes live for the full path if you pre-warm (course estimates, not researched figures).
+Walk one small change through a Microsoft Copilot style brief, repository instructions, a plan file, VS Code agent mode, a read-only custom agent, and a CI step. You stop twice to decide where a second tool improves the result and where doing it by hand is faster and safer.
 
-Requires: JDK 21, Maven, Git, VS Code with GitHub Copilot signed in. No API key. The Microsoft Copilot output is supplied, so no Microsoft licence is needed.
+## What You Need
 
-## Format Note
+- JDK 21, Maven, Git, and VS Code with GitHub Copilot signed in. No API key. The Microsoft Copilot output is supplied, so you do not need a Microsoft licence.
+- The companion repository, `build-ai-agents-companion`. Run the Setup commands from its root folder.
+- These files, all under `day2/demos/`:
 
-This is an instructor live demo in VS Code. The runnable evidence is the fixture, Git, and `mvn`, and `10-verify-demo.sh` replays the saved agent run offline so you can prove the two decision points work before class. Model output differs between runs, so the runbook states what must be true of the result, not exact code. The Outlook-style summary is a prepared sample, not a capture from a live tenant.
-
-## Files
-
-| Path | Use |
+| Path | What it is |
 | :--- | :--- |
-| `10-governed-cross-tool-workflow.md` | This runbook |
 | `10-governed-workflow-fixture/` | The Personal Expense Tracker baseline with `AGENTS.md`, `.github/copilot-instructions.md`, a read-only `test-reviewer` custom agent, `ci.yml`, the thread and its summary, and the demo issue |
 | `10-governed-workflow-patches/agent-run.patch` | A saved agent run: the change, a weak test suite, and one stray edit to an existing test |
 | `10-governed-workflow-patches/review-fix.patch` | The boundary test the reviewer asks for |
 | `10-governed-workflow-patches/mutate-boundary.sh` | Flips `> 0` to `>= 0` and back, for the mutation check |
-| `10-verify-demo.sh` | Offline dry run of the whole sequence with real Maven results |
+| `10-verify-demo.sh` | Offline replay of the whole sequence with real Maven results |
 
-## Lean Path (5 Minutes After the Predict, the Time the Slide Charges)
+Model output differs between runs. This guide gives you what must be true of the result, not the exact code to expect. The Outlook-style summary is a prepared sample, not a capture from a live tenant.
 
-Use this path in class unless the block has about 7 spare minutes. The full path (Steps 1 to 6) is about 12 minutes. Step 0 runs on its own slide and is not counted. The lean path uses the saved run and the saved fix, not live agents, and you say so.
-
-| Minutes | Step | Do |
-| :--- | :--- | :--- |
-| 0 to 1 | 1 | Read D1 and D4 of `brief/copilot-summary.md` against `brief/source-thread.txt` and say the corrected facts |
-| 1 to 2 | 3 | Show the approved plan shape (`docs/agent-plan.example.md`), then `git apply "$PATCHES/agent-run.patch"` and run `mvn -q test` (green) |
-| 2 to 4 | 4 | Mutation `on`, `mvn -q test` stays green, show the `test-reviewer` file's `tools: ['read', 'search']` line, `git apply "$PATCHES/review-fix.patch"`, mutation `on`, the test fails, `off` |
-| 4 to 4.5 | 5 | `git status --short`, revert the stray test edit with `git checkout` |
-| 4.5 to 5 | 6 | Open `ci.yml` (no `paths:`, job `test`), say it runs `mvn --batch-mode verify` elsewhere, and say the evidence line |
-
-Skipped on this path: Step 2 (the slide covers the context files), the live Plan agent run, the live `test-reviewer` run, and the local `mvn --batch-mode verify` and push in Step 6. The reviewer's MISSING finding is then shown as the file's tool list and the mutation result, not as live output: say that. Run `bash day2/demos/10-verify-demo.sh` the day before; it replays this sequence offline. The 5-minute figure is a course estimate: time it once in the pre-class dry run and record the result here.
-
-## Setup (Before Class, 8 Minutes)
+## Setup
 
 ```bash
 # from the companion repository root
-bash day2/demos/10-verify-demo.sh                 # dry run, expect RESULT: PASS
+bash day2/demos/10-verify-demo.sh                 # check your tools, expect RESULT: PASS
 export PATCHES="$PWD/day2/demos/10-governed-workflow-patches"
 cp -R day2/demos/10-governed-workflow-fixture ~/demo10
 cd ~/demo10
@@ -49,34 +34,34 @@ git init -q && git add -A && git commit -q -m "baseline"
 java -version && mvn -q test
 ```
 
-`mvn -q test` prints nothing when the 6 baseline tests pass. In VS Code open `~/demo10`, start a chat session in the Copilot harness, and keep permissions at Manual. Check Chat: Open Customizations and confirm `AGENTS.md`, the instructions file, and the `test-reviewer` agent appear.
+`10-verify-demo.sh` replays the saved agent run offline in a temporary folder, so it needs no Copilot. It needs JDK 21, Maven, Git, and perl. If it does not print `RESULT: PASS`, fix your tools before you continue.
 
-## Pre-Warm Before Class
+`mvn -q test` prints nothing when the 6 baseline tests pass. `$PATCHES` is set only in this terminal, so set it again if you open a new one.
 
-Run the whole demo once the day before. Keep the live agent's diff as your own patch next to the saved one. Before the session, open `brief/source-thread.txt` and `brief/copilot-summary.md` side by side, open the plan prompt in Chat without sending it, and keep a terminal in `~/demo10`.
+In VS Code, open `~/demo10`, start a chat session in the Copilot harness, and keep permissions at Manual so every tool call and edit is shown to you. Run Chat: Open Customizations and confirm that `AGENTS.md`, the instructions file, and the `test-reviewer` agent appear. Run the rest of the commands in a terminal inside `~/demo10`.
 
-Instructor checks on the delivery account, none of which the course research verified: whether Microsoft Copilot can summarize a thread there (the demo uses the supplied summary either way), the Copilot CLI GA or preview wording on the live GitHub page if you mention the CLI row, whether the Actions run and the Approve and run workflows button behave as described, and whether rulesets are available on private repositories for your plan.
+## Steps
 
-## Step 0: Predict the Mutation (1 Minute, on the Slide)
+### Step 1: Treat the brief as unverified input
 
-Before you start, show the slide "Predict: Green After the Mutation". Learners pick a letter and write one reason privately, then type the letter in chat on your count. Keep the answer slide hidden and leave the prediction visible. In Step 4, after you run the mutation with `on` and `mvn -q test`, ask learners to compare the result with their letter. Show "Predict: The Answer" when the demo ends.
+Do:
 
-## Step 1: Treat the Brief as Unverified Input (2 Minutes)
+1. Open `brief/copilot-summary.md`. It has four numbered claims, D1 to D4, each with a citation pointing at a message.
+2. Open `brief/source-thread.txt`. For each claim, find the cited message and read the sentence.
 
-1. Show `brief/copilot-summary.md`. It has four numbered claims, D1 to D4, each with a citation pointing at a message.
-2. Open `brief/source-thread.txt`. For each claim, find the message and read the sentence.
+Expect: D2 and D3 are supported. D1 says "at least", but message 2 says strictly over, so the citation points at a message that contradicts the claim. D4 cites message 3, which says the flag comes later. A citation is a pointer, not proof. Write down the corrected facts: strictly over, compare by value, keep order, no flag.
 
-Observe: D2 and D3 are supported. D1 says "at least" but message 2 says strictly over, so the citation points at a message that contradicts the claim. D4 cites message 3, which says the flag is later. A citation is a pointer, not proof. Say the corrected facts aloud: strictly over, compare by value, keep order, no flag.
+### Step 2: Repository instructions carry the durable rules
 
-## Step 2: Repository Instructions Carry the Durable Rules (1 Minute)
+Do: open `AGENTS.md` and `.github/copilot-instructions.md`. Find three rules the agent loads without being told: the `mvn -q test` command, `compareTo` for money, and the plan-file working agreement. Then look for what is not there: this ticket, and anything from the thread.
 
-Open `AGENTS.md` and `.github/copilot-instructions.md`. Point at three rules the agent will load without being told: the `mvn -q test` command, `compareTo` for money, and the plan-file working agreement. Point at what is not there: this ticket, and anything from the thread. Each rule is in exactly one file.
+Expect: each rule lives in exactly one file. The issue holds this task, and the context files hold what stays true.
 
-Observe: the issue holds this task, the context files hold what stays true.
+### Step 3: Plan, approve, then agent mode
 
-## Step 3: Plan, Approve, Then Agent Mode (3 Minutes)
+Do:
 
-1. Open `issue/large-expenses-issue.md`. It is the agent-ready issue for the demo: three criteria with commands, allowed files, non-goals.
+1. Open `issue/large-expenses-issue.md`. It is the agent-ready issue for this demo: three criteria with commands, allowed files, and non-goals.
 2. In Chat select the Plan agent and send this prompt.
 
 ```text
@@ -85,38 +70,63 @@ Write your plan to docs/agent-plan.md with sections: Files the agent will change
 Tests to add or change, Verification, Stop conditions. End with the line STATUS: DRAFT. Then stop.
 ```
 
-3. Read the plan against four questions. Are all files in the allowed list? Does a test come first? Are the verification commands the issue's? Is there a stop condition? Set the last line to `STATUS: APPROVED by instructor`.
-4. Switch to the Agent, tell it to follow `docs/agent-plan.md`, and approve each call.
+3. Read the plan against four questions:
+   - Are all files in the allowed list?
+   - Does a test come first?
+   - Are the verification commands the issue's?
+   - Is there a stop condition?
+4. If the plan passes, change its last line to `STATUS: APPROVED by you`.
+5. Switch to the Agent, tell it to follow `docs/agent-plan.md`, and approve each tool call.
 
-If the run is slow, stop and apply the saved run instead: `git apply "$PATCHES/agent-run.patch"`, then copy `docs/agent-plan.example.md` to `docs/agent-plan.md` to show the plan shape.
+If the run is slow or fails, reset the copy (see Notes), then apply the saved run instead: `git apply "$PATCHES/agent-run.patch"`. Copy `docs/agent-plan.example.md` to `docs/agent-plan.md` to see the plan shape. The saved run is built to contain two flaws that Steps 4 and 5 find, so apply it too if your live run came out too clean to show them.
 
-Observe: the handoff between the planning step and the implementing step is a file with a path, not chat history. The saved run is built to contain two flaws, so keep it applied if the live run came out too clean.
+Expect: the handoff between the planning step and the implementing step is a file with a path, not chat history. When the run ends, `ExpenseService.java` has a `largeExpenses` method and `LargeExpensesTest.java` exists. Run `mvn -q test`. With the saved run it is green.
 
-## Step 4: Decision Point 1, Where a Second Tool Improves the Result (3 Minutes)
+### Step 4: Decision point 1, where a second tool improves the result
 
-1. Run `mvn -q test` yourself. It is green. Say that green is not the question.
-2. Show the mutation. Run `bash "$PATCHES/mutate-boundary.sh" on`, then `mvn -q test`. It stays green. The suite cannot tell "over" from "at least", and message 2 said the difference matters. Run the script with `off`.
-3. Select the `test-reviewer` agent and ask: `Review the tests for the changes in the current diff against issue/large-expenses-issue.md.` It has `tools: ['read', 'search']`, so it cannot edit or run anything. Its table should list the exact-threshold case as MISSING.
-4. Apply the fix: `git apply "$PATCHES/review-fix.patch"` (or have the agent add the same test), run the mutation with `on` again, and run `mvn -q test`. It fails now. Run the script with `off` and confirm green.
+Do:
 
-Observe: the second tool added evidence the first run lacked, and the mutation turned its finding into a failing test. The reviewer's value came from its narrow tool list and fixed output format, not from a "do not edit" sentence. The cost was one more review step, so use it where the boundary matters.
+1. Predict first. Suppose the `>` in `largeExpenses` becomes `>=`, so an expense exactly at the threshold counts as large. Will `mvn -q test` stay green or fail? Write down your answer and one reason.
+2. Run `mvn -q test` yourself. It is green. Green is not the question.
+3. Run the mutation: `bash "$PATCHES/mutate-boundary.sh" on`, then `mvn -q test`. Compare the result with your prediction. Then run `bash "$PATCHES/mutate-boundary.sh" off`.
+4. Select the `test-reviewer` agent and send:
 
-## Step 5: Decision Point 2, Where Manual Is Faster and Safer (1.5 Minutes)
+```text
+Review the tests for the changes in the current diff against issue/large-expenses-issue.md.
+```
 
-1. Run `git status --short`. Besides `ExpenseService.java` and the new test, `ExpenseServiceTest.java` is modified. The saved run weakened an existing assertion, which the issue forbids.
-2. Run `git diff src/test/java/com/example/expensetracker/ExpenseServiceTest.java` and read the one changed line.
+5. Apply the fix: `git apply "$PATCHES/review-fix.patch"` (or have the agent add the same test). Run the mutation with `on` again, then `mvn -q test`. Run the script with `off` and confirm `mvn -q test` is green.
+
+Expect: in step 3 the suite stays green. It cannot tell "over" from "at least", and message 2 said the difference matters. The `test-reviewer` agent has `tools: ['read', 'search']`, so it cannot edit or run anything. Its table (columns Criterion, Covering test, Boundary test) should list the exact-threshold case as MISSING. In step 5 the mutated suite now fails, with `anAmountExactlyAtTheThresholdIsNotLargeEvenWithADifferentScale` expecting an empty list. After `off` it is green again.
+
+What it means: the second tool added evidence the first run lacked, and the mutation turned its finding into a failing test. The reviewer's value came from its narrow tool list and fixed output format, not from a "do not edit" sentence. The cost was one more review step, so use it where the boundary matters.
+
+### Step 5: Decision point 2, where manual is faster and safer
+
+Do:
+
+1. Run `git status --short`.
+2. Run `git diff src/test/java/com/example/expensetracker/ExpenseServiceTest.java` and read the changed line.
 3. Revert it yourself: `git checkout -- src/test/java/com/example/expensetracker/ExpenseServiceTest.java`. Run `mvn -q test`.
 
-Observe: one deterministic command removed an out-of-scope edit with nothing to re-prompt, no second run to review, and no chance the agent edits something else. Task type matters, so say the evidence aloud: in dotnet/runtime merge success was 84.7% for cleanup and 54.5% for performance work, and METR could not produce a reliable estimate in 2026. A formatter, `git`, and `mvn` already do deterministic work, and security, personal data, and authentication tasks stay with people.
+Expect: besides `ExpenseService.java` and the new test, `ExpenseServiceTest.java` is modified. The saved run weakened an existing assertion, replacing a check of the exact list with a check of its size, which the issue forbids. (`docs/agent-plan.md` also shows as untracked.) After the checkout, `ExpenseServiceTest.java` is no longer listed and `mvn -q test` is green.
 
-## Step 6: CI Evidence and the Packet Line (1.5 Minutes)
+What it means: one deterministic command removed an out-of-scope edit. There was nothing to re-prompt, no second run to review, and no chance the agent edited something else. Task type matters. In dotnet/runtime, merge success was 84.7% for cleanup and 54.5% for performance work, and METR could not produce a reliable estimate in 2026. A formatter, `git`, and `mvn` already do deterministic work, and security, personal data, and authentication tasks stay with people.
 
-1. Open `.github/workflows/ci.yml`. Point at three things: no `paths:` filter, a job named `test`, and `mvn --batch-mode verify`.
-2. Run `mvn --batch-mode verify` locally. This is what the workflow runs. Say what the workflow adds: it runs somewhere other than your machine.
-3. If you have a remote, push a branch and show the run. If a Copilot cloud agent opened the pull request instead, its workflows wait for a reviewer to click Approve and run workflows, and a required check with no result blocks the merge.
-4. Say the evidence line you would write: tests run, the changed-file list from `git status --short`, CI status, and that the agent's summary is not evidence. The recommendation is advice, and the second reviewer and branch protection decide.
+### Step 6: CI evidence and the packet line
 
-## What Learners Should Observe
+Do:
+
+1. Open `.github/workflows/ci.yml`. Find three things: no `paths:` filter, a job named `test`, and the step `mvn --batch-mode verify`.
+2. Run `mvn --batch-mode verify` locally. This is the command the workflow runs.
+3. Optional, if you have a remote: push a branch and look at the workflow run.
+4. Write the evidence line you would put in a pull request.
+
+Expect: step 2 ends with `BUILD SUCCESS`. The workflow adds one thing: it runs somewhere other than your machine. If a Copilot cloud agent opened the pull request instead, its workflows wait for a reviewer to click Approve and run workflows, and a required check with no result blocks the merge. Your evidence line has four parts: the tests you ran, the changed-file list from `git status --short`, the CI status, and a statement that the agent's summary is not evidence. The recommendation is advice, and the second reviewer and branch protection decide.
+
+## Takeaway
+
+Choose the tool by the oversight artifact it leaves behind, pass work through files, and let your own commands, not the agent's report, decide what goes into the packet.
 
 - A Microsoft Copilot summary is input to check, and a citation points to a message without proving the claim.
 - Durable rules live in one context file each, and task text lives in the issue.
@@ -124,14 +134,16 @@ Observe: one deterministic command removed an out-of-scope edit with nothing to 
 - A second tool earns its place by adding evidence, and a mutation proves the gap.
 - Some fixes are one command, and doing them by hand keeps the scope tight.
 
-## Fallbacks
+## Notes
 
-If Copilot is unavailable, run `10-verify-demo.sh` live and narrate each section, or apply the patches by hand in the order above. If the live agent edits `pom.xml` or an existing test, that becomes your Decision Point 2, so use it. If the reviewer agent does not appear, use Chat with a prompt that restricts it to reading and say plainly that a prompt is weaker than a tool list.
-
-## Reset
+- If Copilot is unavailable, run `bash day2/demos/10-verify-demo.sh` from the companion root and read each section, or apply the patches by hand in the order above.
+- If your live agent edits `pom.xml` or an existing test, that is your Decision Point 2. Revert it by hand as in Step 5.
+- If the `test-reviewer` agent does not appear, use Chat with a prompt that restricts it to reading, and remember that a prompt is weaker than a tool list.
+- Model output differs between runs, so check your results against the gates above, not against exact code.
+- The course did not verify these points: whether the Actions run and the Approve and run workflows button behave as described on your account, and whether rulesets are available on private repositories for your plan. Treat them as things to check.
+- Timing figures in the course materials are course estimates, not researched figures. Expect your first pass to take longer than a rehearsed run, especially the live agent steps.
+- Reset the copy at any time, from inside `~/demo10`:
 
 ```bash
-cd ~/demo10 && git checkout -- . && git clean -fdq
+git checkout -- . && git clean -fdq
 ```
-
-Takeaway: choose the tool by the oversight artifact it leaves behind, pass work through files, and let your own commands, not the agent's report, decide what goes into the packet.

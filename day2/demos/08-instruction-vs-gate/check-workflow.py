@@ -3,7 +3,7 @@ Demo - Does the workflow file really encode a merge gate?
 Day 2 - Session 8
 
 Goal: Parse a GitHub Actions workflow with a real YAML parser and print one line per gate property,
-so the room sees what makes the job fail the pull request and what would silently weaken it.
+so you can see what makes the job fail the pull request and what would silently weaken it.
 
 This is a static check of the workflow file. It does not run GitHub Actions. The properties are the
 course's gate rules for Lab 8.1: a job named test, checkout v7, setup-java v6 with Temurin 21,

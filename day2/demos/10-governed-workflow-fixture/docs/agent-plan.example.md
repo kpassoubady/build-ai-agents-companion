@@ -1,6 +1,6 @@
 # Agent plan
 
-Fallback example of an approved plan. In the live demo the agent writes `docs/agent-plan.md`; copy this file there only if Copilot is unavailable.
+Fallback example of an approved plan. In the walkthrough Copilot writes `docs/agent-plan.md`; copy this file there only if Copilot is unavailable or you are using the saved run instead.
 
 ## Files the agent will change
 - `src/main/java/com/example/expensetracker/ExpenseService.java`
@@ -20,4 +20,4 @@ Fallback example of an approved plan. In the live demo the agent writes `docs/ag
 ## Stop conditions
 Stop after two failed attempts. Stop if any file outside the list must change.
 
-STATUS: APPROVED by instructor
+STATUS: APPROVED by you

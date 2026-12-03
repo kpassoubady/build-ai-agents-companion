@@ -2,12 +2,12 @@
 # Demo - An instruction asks for tests, a gate fails the change
 # Day 2 - Session 8
 #
-# Goal: Show that an instruction file cannot stop a broken change, and that the command a GitHub
+# Goal: See that an instruction file cannot stop a broken change, and that the command a GitHub
 # Actions job runs (mvn -B test) exits non-zero on that same change, which is what turns the
 # required check red.
 #
 # Verified by this script: the exit code of the same command the job runs, and the workflow YAML checks.
-# Not run by this script: GitHub Actions itself (see the live run of show in README.md).
+# Not run by this script: GitHub Actions itself (see the optional live run in README.md).
 #
 # Works on a temporary copy of fixture/. Nothing in the fixture folder changes.
 # No API key needed. Needs JDK 21, Maven, Git and python3 with PyYAML. Maven needs network or a warm ~/.m2.
@@ -64,5 +64,5 @@ green=${PIPESTATUS[0]}
 echo "mvn exit code: $green"
 
 echo
-echo "Takeaway: the instruction asked and the commit went through. The same command the job runs exits 1 on the broken change. A required check that runs it on GitHub is what would refuse the merge (see the live run of show in README.md)."
+echo "Takeaway: the instruction asked and the commit went through. The same command the job runs exits 1 on the broken change. A required check that runs it on GitHub is what would refuse the merge (see the optional live run in README.md)."
 [ "$red" -ne 0 ] && [ "$green" -eq 0 ]

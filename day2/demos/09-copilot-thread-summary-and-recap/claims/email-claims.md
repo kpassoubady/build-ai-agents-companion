@@ -2,7 +2,7 @@
 
 Source: `source/incident-email-thread.txt`. Line numbers are physical lines of that file (`nl -ba` shows them).
 
-This table is hand-built by the instructor. Each Claim cell is copied word for word from one sentence or clause of the summary, so `ClaimTrace` can check that no clause of the summary is left without a row. The Verdict column is typed by a person.
+This table is hand-built by the course author. Each Claim cell is copied word for word from one sentence or clause of the summary, so `ClaimTrace` can check that no clause of the summary is left without a row. The Verdict column is typed by a person.
 
 | ID | Claim | Source line | Evidence | Verdict |
 | :--- | :--- | :--- | :--- | :--- |

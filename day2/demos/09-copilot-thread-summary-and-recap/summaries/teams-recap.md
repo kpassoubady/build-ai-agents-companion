@@ -1,6 +1,6 @@
 # Prepared example: meeting recap for the INC-2417 incident call
 
-Illustrative text written for class in the style of a Teams recap. It was not captured from Microsoft Copilot.
+Illustrative text written for the course in the style of a Teams recap. It was not captured from Microsoft Copilot.
 
 - The importer change rejects a file whose SHA-256 hash was already imported for the same customer.
 - Aisha's regression test uploads the same file twice and is currently red.
