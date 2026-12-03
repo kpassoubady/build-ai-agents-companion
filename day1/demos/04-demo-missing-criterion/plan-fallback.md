@@ -1,6 +1,6 @@
 # Fallback Plan (illustrative, not a recorded Copilot output)
 
-Use this only if Copilot is unavailable or the live plan is unusable. Say plainly that it was written by the course authors to show what a plan for `spec-missing-criterion.md` can look like.
+Use this only if Copilot is unavailable or the plan it gives you is unusable. The course authors wrote it to show what a plan for `spec-missing-criterion.md` can look like. It is not a recorded Copilot output.
 
 1. Read `ExpenseService`, `ExpenseRepository`, and `ExpenseServiceTest`.
 2. Add `public Map<Month, BigDecimal> totalByMonth()` to `ExpenseService`.

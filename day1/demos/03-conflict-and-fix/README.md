@@ -1,16 +1,20 @@
-# Demo 2: A Contradiction Between Two Files, Fixed by Deleting
+# A Contradiction Between Two Files, Fixed by Deleting
 
-Day 1, Session 3 (Durable Context and Guardrails with AGENTS.md). Instructor runbook, about 6 minutes inside the 40 minute Concept and Demo block. Run it after Demo 1.
+Session 3: Durable Context and Guardrails with AGENTS.md. About 8 minutes. Do the AGENTS.md demo (`day1/demos/03-build-agents-md/`) first.
 
 ## Goal
 
-Show that AGENTS.md and `.github/copilot-instructions.md` are combined without a general precedence order in VS Code, so a contradiction must be removed by deleting one side.
+See that AGENTS.md and `.github/copilot-instructions.md` are combined without a general precedence order in VS Code, so a contradiction must be removed by deleting one side.
 
-## Slide and Outline Alignment
+This claim is scoped to the VS Code Copilot harness. GitHub.com surfaces and agents.md describe different precedence rules.
 
-Matches the slides "Combined, Not Ranked", "Which Rule Wins?", and "Demo: Contradiction and Fix by Deleting". The outline line is "Show that Copilot combines both files without ranking them, so contradictions must be deleted." The claim is scoped to the VS Code Copilot harness. GitHub.com surfaces and agents.md describe different precedence rules.
+## What You Need
 
-## Files
+- JDK 21 and Maven on your PATH.
+- VS Code with GitHub Copilot signed in and agent mode working, in the Copilot harness.
+- A terminal opened at the root of the `build-ai-agents-companion` repository. All commands below run from there.
+
+Files in this folder (`day1/demos/03-conflict-and-fix/`):
 
 | File | Purpose |
 | :--- | :--- |
@@ -18,68 +22,97 @@ Matches the slides "Combined, Not Ranked", "Which Rule Wins?", and "Demo: Contra
 | `fixtures/.github/copilot-instructions.md` | Says to name test methods as descriptive camelCase sentences, to use JUnit 5 assertions, and forbids new dependencies. |
 | `03-conflict-scan.java` | Runnable Java scan that locates the contradiction. Checks build tools, dependencies, and test naming. Reports, never picks a winner. |
 
-The contradiction (test naming) is deliberately not the one in Lab 3.1 (a dependency conflict), so the lab stays a discovery task.
+The contradiction here (test naming) is deliberately not the one in Lab 3.1 (a dependency conflict, in `day1/lab3_1_context-contract`), so the lab stays a discovery task.
 
-## Before Class
+## Setup
 
-1. Make a scratch copy with its own git history, with the fixtures committed, so you can reset between runs:
+Make a scratch copy of the sample with its own git history, then add the fixtures and commit them so you can reset between runs. Do not edit the files under `fixtures/` directly.
 
 ```bash
-cp -R ../build-ai-agents-companion/sample-repo ~/demo-conflict && cd ~/demo-conflict
-git init -q && git add -A && git commit -q -m baseline
-cp <primary-repo>/day1/demos/03-conflict-and-fix/fixtures/AGENTS.md .
-mkdir -p .github && cp <primary-repo>/day1/demos/03-conflict-and-fix/fixtures/.github/copilot-instructions.md .github/
-git add -A && git commit -q -m "fixtures with conflict"
+cp -R sample-repo ~/demo-conflict
+git -C ~/demo-conflict init -q
+git -C ~/demo-conflict add -A
+git -C ~/demo-conflict commit -q -m baseline
+cp day1/demos/03-conflict-and-fix/fixtures/AGENTS.md ~/demo-conflict/
+mkdir -p ~/demo-conflict/.github
+cp day1/demos/03-conflict-and-fix/fixtures/.github/copilot-instructions.md ~/demo-conflict/.github/
+git -C ~/demo-conflict add -A
+git -C ~/demo-conflict commit -q -m "fixtures with conflict"
 ```
 
-2. Open `~/demo-conflict` in VS Code in the Copilot harness. Open Chat: Open Customizations and confirm both files are listed under Instructions.
+Then open `~/demo-conflict` in VS Code in the Copilot harness. Run **Chat: Open Customizations** and confirm both files are listed under Instructions.
 
-## Run of Show
+## Steps
 
-1. Show the two files side by side. Ask each person to find the conflict silently before anyone speaks (1 min).
-2. From the primary repo root, run the scan and point at the located line (30 s):
+### 1. Find the conflict yourself
+
+Open `~/demo-conflict/AGENTS.md` and `~/demo-conflict/.github/copilot-instructions.md` side by side and try to spot the conflict before you run anything. About 1 minute.
+
+### 2. Run the scan
+
+From the companion repository root:
 
 ```bash
 java day1/demos/03-conflict-and-fix/03-conflict-scan.java ~/demo-conflict
 ```
 
-3. In agent mode, send this request and review the diff (2 min):
+Expect: one `CONFLICT test naming` line that quotes the AGENTS.md line (line 13, start test names with `test`) and the instructions line it contradicts (line 5, descriptive camelCase sentences). The takeaway reports 1 contradiction, and the scan exits with a failure code.
+
+What it means: the scan locates the exact lines. It does not pick a winner, because VS Code defines no general precedence between the two files.
+
+### 3. Ask Copilot for a change
+
+In agent mode, send this request and review the diff:
 
 ```text
 Add a JUnit 5 test to ExpenseServiceTest that checks totalByCategory when one expense is in FOOD
 and one is in TRANSPORT. Keep the change small and run mvn -q test.
 ```
 
-4. Record what happened: does the new test method name start with `test`, or does it read as a descriptive sentence? Say that either outcome is valid. Another run may differ, because the two rules compete (30 s).
-5. Reset the experiment: `git reset --hard -q && git clean -fdq` in the scratch folder.
-6. Delete the test naming line from `AGENTS.md`. The instructions file keeps the naming rule, so the rule has one home. Run the scan again and show that it is clean (1 min).
-7. Start a fresh chat, send the same request, and show that the new test name follows the one remaining rule. Run `mvn -q test` (1 min).
+### 4. Record what happened
 
-## What Learners Should Observe
+Look at the new test method name. Does it start with `test`, or does it read as a descriptive sentence? Either outcome is valid. Another run may differ, because the two rules compete.
 
-- The scan names the exact AGENTS.md line and the instructions line it contradicts.
-- Before the fix, the request is answered under two competing rules. The model output is not guaranteed, so treat the scan as the deterministic evidence.
-- After the fix, the scan is clean and the diff follows the single remaining rule.
+### 5. Reset the experiment
 
-## Instructor Talking Points
+```bash
+git -C ~/demo-conflict reset --hard -q
+git -C ~/demo-conflict clean -fdq
+```
 
-- VS Code docs say Copilot combines applicable instructions and define no general precedence order. Do not teach "the instructions file wins" or "AGENTS.md wins".
-- Deleting beats rewording. A reworded duplicate is still a second home for the same rule.
-- Scope the claim. On GitHub.com Chat, instruction types are ranked, and GitHub Docs and agents.md say the nearest AGENTS.md takes precedence. The docs do not reconcile these, so the safe rule everywhere is no contradictions.
-- One correct behavior in step 7 is not proof. The scan and a repository check are the evidence, because instructions are not enforcement.
+Expect: the agent's changes are gone and the committed fixtures remain.
 
-## Failure Recovery
+### 6. Fix it by deleting
 
-| Symptom | Recovery |
-| :--- | :--- |
-| Step 3 follows one rule cleanly | Say so. That is one possible outcome of two competing rules. Rely on the scan, and rerun once if time allows. |
-| Copilot unavailable | Run steps 2 and 6 only. They are fully deterministic. |
-| Reset leaves stray files | Run `git status` and delete anything the agent added. The fixtures are committed, so they survive. |
+Delete the test naming line from `~/demo-conflict/AGENTS.md`. The instructions file keeps the naming rule, so the rule now has one home. Run the scan again:
+
+```bash
+java day1/demos/03-conflict-and-fix/03-conflict-scan.java ~/demo-conflict
+```
+
+Expect: "No contradictions found." and the takeaway that each rule now has one home.
+
+### 7. Repeat the request in a fresh chat
+
+Start a fresh chat and send the same request from step 3. Then run `mvn -q test` in `~/demo-conflict`.
+
+Expect: the new test name follows the one remaining rule (a descriptive camelCase sentence), and `mvn -q test` prints nothing and exits 0.
 
 ## Takeaway
 
 When two always-on files give different answers, the model receives both, so the repair is to delete one side and give each rule exactly one home.
 
-## Adaptation From the Python-Oriented Demo Standards
+## Troubleshooting
 
-This demo uses the Java single-file source launch with no `package demos`, a `03-` prefix in place of `demo-`, and run commands relative to the primary repository root, because the files live there at the instructor's direction. The scan is a deterministic helper. The mechanism being taught, Copilot combining both files, is exercised live in VS Code and cannot be reproduced offline, so the runbook states that its output varies.
+| Symptom | What to do |
+| :--- | :--- |
+| Step 3 follows one rule cleanly | That is one possible outcome of two competing rules. Rely on the scan, and rerun once if you have time. |
+| Copilot unavailable | Do steps 2 and 6 only. They are fully deterministic. |
+| Reset leaves stray files | Run `git -C ~/demo-conflict status` and delete anything the agent added. The fixtures are committed, so they survive. |
+
+## Notes
+
+- VS Code docs say Copilot combines applicable instructions and define no general precedence order. Do not conclude that "the instructions file wins" or "AGENTS.md wins".
+- Deleting beats rewording. A reworded duplicate is still a second home for the same rule.
+- Scope the claim. On GitHub.com Chat, instruction types are ranked, and GitHub Docs and agents.md say the nearest AGENTS.md takes precedence. The docs do not reconcile these, so the safe rule everywhere is no contradictions.
+- Model output varies between runs, so the scan is the deterministic evidence. One correct behavior in step 7 is not proof. The scan and a repository check are the evidence, because instructions are not enforcement.

@@ -12,7 +12,7 @@
  * No API key needed. Requires JDK 21 and Maven on the PATH. Synthetic project only.
  *
  * Run: java day1/demos/03-build-agents-md/03-contract-check.java [path-to-sample-repo]
- *   (from the primary repo root; default path is ../build-ai-agents-companion/sample-repo)
+ *   (from the companion repo root; pass the sample repo path as the argument)
  */
 import java.io.IOException;
 import java.nio.file.Files;

@@ -14,7 +14,7 @@
  * No API key needed. Requires JDK 21. Synthetic fixtures only.
  *
  * Run: java day1/demos/03-conflict-and-fix/03-conflict-scan.java [folder]
- *   (from the primary repo root; default folder is day1/demos/03-conflict-and-fix/fixtures)
+ *   (from the companion repo root; default folder is day1/demos/03-conflict-and-fix/fixtures)
  */
 import java.io.IOException;
 import java.nio.file.Files;

@@ -4,10 +4,10 @@
  *
  * Goal: Show that each numbered acceptance criterion of the monthly-totals specification maps to one executable check.
  *
- * The class below is a small reference implementation of the feature the instructor
- * specifies live in the demo. Each criterion from spec-target.md runs as a check
- * against that implementation with a realistic set of expenses. Use it at the end of
- * the demo, after the live specification is written, to show what "testable" means.
+ * The class below is a small reference implementation of the feature you specify
+ * in the demo. Each criterion from spec-target.md runs as a check against that
+ * implementation with a realistic set of expenses. Run it at the end of the demo,
+ * after you have written your own specification, to see what "testable" means.
  * It is standalone and does not touch the sample repository.
  *
  * No API key needed. Needs JDK 21 or newer.

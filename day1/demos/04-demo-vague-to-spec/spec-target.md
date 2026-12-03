@@ -2,7 +2,7 @@
 
 Version: v1
 
-Instructor reference for Demo 1. Build this live, in the learners' words where possible. It is a target, not a script to read aloud.
+Reference for Demo 4.1. Write your own specification first, in your own words, then compare it with this one. It is a target to check against, not a script to copy.
 
 ## Goal
 
